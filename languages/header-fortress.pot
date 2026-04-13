@@ -1,0 +1,934 @@
+# Copyright (C) 2026 Rafa Santos
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Header Fortress 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/header-fortress\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-04-13T21:51:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: header-fortress\n"
+
+#. Plugin Name of the plugin
+#: header-fortress.php
+#: includes/class-admin-page.php:75
+#: includes/class-admin-page.php:76
+#: includes/class-admin-page.php:135
+msgid "Header Fortress"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: header-fortress.php
+msgid "https://spotren.com/gutenboy-files/"
+msgstr ""
+
+#. Description of the plugin
+#: header-fortress.php
+msgid "Manages security headers, dynamic nonce-based CSP, and WordPress admin settings."
+msgstr ""
+
+#. Author of the plugin
+#: header-fortress.php
+msgid "Rafa Santos"
+msgstr ""
+
+#. Author URI of the plugin
+#: header-fortress.php
+msgid "https://www.linkedin.com/in/rafy-co/"
+msgstr ""
+
+#: includes/class-admin-page.php:114
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin-page.php:136
+msgid "Configure security headers, CSP, reporting, and operational checks from one place."
+msgstr ""
+
+#: includes/class-admin-page.php:278
+msgid "Settings reset to defaults."
+msgstr ""
+
+#: includes/class-admin-page.php:279
+msgid "Settings imported successfully."
+msgstr ""
+
+#: includes/class-admin-page.php:280
+msgid "The imported JSON could not be parsed."
+msgstr ""
+
+#: includes/class-admin-page.php:281
+msgid "Preset applied successfully."
+msgstr ""
+
+#: includes/class-admin-page.php:282
+msgid "The selected preset is invalid."
+msgstr ""
+
+#: includes/class-admin-page.php:283
+msgid "Stored reports were cleared."
+msgstr ""
+
+#: includes/class-admin-page.php:284
+msgid "Scanner cache refreshed."
+msgstr ""
+
+#: includes/class-admin-page.php:307
+msgid "Plugin Behavior"
+msgstr ""
+
+#: includes/class-admin-page.php:310
+#: includes/class-admin-page.php:519
+msgid "Plugin"
+msgstr ""
+
+#: includes/class-admin-page.php:310
+msgid "Enables or disables all headers managed by this plugin."
+msgstr ""
+
+#: includes/class-admin-page.php:311
+msgid "Frontend only"
+msgstr ""
+
+#: includes/class-admin-page.php:311
+msgid "Prevents headers from being sent in wp-admin and internal WordPress screens."
+msgstr ""
+
+#: includes/class-admin-page.php:312
+msgid "Excluded paths"
+msgstr ""
+
+#: includes/class-admin-page.php:312
+msgid "List the request paths where Header Fortress should stay inactive, such as endpoints, callbacks, or areas that need custom handling."
+msgstr ""
+
+#: includes/class-admin-page.php:316
+msgid "Content Security Policy"
+msgstr ""
+
+#: includes/class-admin-page.php:319
+msgid "Content Security Policy (CSP)"
+msgstr ""
+
+#: includes/class-admin-page.php:319
+msgid "Sends the CSP policy on frontend requests."
+msgstr ""
+
+#: includes/class-admin-page.php:320
+msgid "Report-Only mode"
+msgstr ""
+
+#: includes/class-admin-page.php:320
+msgid "Uses Content-Security-Policy-Report-Only so you can validate changes without blocking."
+msgstr ""
+
+#: includes/class-admin-page.php:321
+msgid "Inject nonce into scripts"
+msgstr ""
+
+#: includes/class-admin-page.php:321
+msgid "Adds a unique nonce to script tags so your CSP can allow trusted inline and enqueued scripts without opening broader script execution."
+msgstr ""
+
+#: includes/class-admin-page.php:322
+msgid "CSP policy"
+msgstr ""
+
+#: includes/class-admin-page.php:322
+msgid "Define the Content Security Policy sent by the plugin. If nonce injection is enabled, place {nonce} in the script directive where the runtime nonce should appear."
+msgstr ""
+
+#: includes/class-admin-page.php:326
+msgid "Strict-Transport-Security (HSTS)"
+msgstr ""
+
+#: includes/class-admin-page.php:329
+msgid "HSTS"
+msgstr ""
+
+#: includes/class-admin-page.php:329
+msgid "Only sent when the current request is using HTTPS."
+msgstr ""
+
+#: includes/class-admin-page.php:330
+msgid "HSTS max-age"
+msgstr ""
+
+#: includes/class-admin-page.php:330
+msgid "Defines how long browsers should remember to use HTTPS only for this site after the header is received."
+msgstr ""
+
+#: includes/class-admin-page.php:331
+msgid "HSTS includeSubDomains"
+msgstr ""
+
+#: includes/class-admin-page.php:331
+msgid "Extends HSTS protection to all subdomains under the current domain."
+msgstr ""
+
+#: includes/class-admin-page.php:332
+msgid "HSTS preload"
+msgstr ""
+
+#: includes/class-admin-page.php:332
+msgid "Enable only if the domain meets preload list requirements."
+msgstr ""
+
+#: includes/class-admin-page.php:336
+#: includes/class-admin-page.php:339
+msgid "X-Frame-Options"
+msgstr ""
+
+#: includes/class-admin-page.php:339
+msgid "Controls whether other sites are allowed to embed your pages in frames."
+msgstr ""
+
+#: includes/class-admin-page.php:343
+#: includes/class-admin-page.php:370
+#: includes/class-admin-page.php:414
+#: includes/class-admin-page.php:435
+#: includes/class-admin-page.php:456
+msgid "Behavior"
+msgstr ""
+
+#: includes/class-admin-page.php:344
+msgid "Choose whether pages from this site can be embedded in frames and, if allowed, who is permitted to do it."
+msgstr ""
+
+#: includes/class-admin-page.php:347
+msgid "Same origin only"
+msgstr ""
+
+#: includes/class-admin-page.php:348
+msgid "Block all framing"
+msgstr ""
+
+#: includes/class-admin-page.php:356
+#: includes/class-admin-page.php:359
+msgid "X-Content-Type-Options"
+msgstr ""
+
+#: includes/class-admin-page.php:359
+msgid "Prevents browsers from guessing file types differently from what the server declares."
+msgstr ""
+
+#: includes/class-admin-page.php:363
+#: includes/class-admin-page.php:366
+msgid "Referrer-Policy"
+msgstr ""
+
+#: includes/class-admin-page.php:366
+msgid "Controls how much referral information the browser sends when users leave your site."
+msgstr ""
+
+#: includes/class-admin-page.php:371
+msgid "Choose how much URL and origin information browsers should share when users navigate away from your site."
+msgstr ""
+
+#: includes/class-admin-page.php:374
+msgid "Balanced privacy"
+msgstr ""
+
+#: includes/class-admin-page.php:375
+msgid "No referrer data"
+msgstr ""
+
+#: includes/class-admin-page.php:376
+msgid "Only same origin"
+msgstr ""
+
+#: includes/class-admin-page.php:377
+msgid "Origin only on secure requests"
+msgstr ""
+
+#: includes/class-admin-page.php:378
+msgid "Origin only"
+msgstr ""
+
+#: includes/class-admin-page.php:379
+msgid "Full referrer on same origin"
+msgstr ""
+
+#: includes/class-admin-page.php:380
+msgid "Legacy browser default"
+msgstr ""
+
+#: includes/class-admin-page.php:381
+msgid "Send full referrer always"
+msgstr ""
+
+#: includes/class-admin-page.php:389
+#: includes/class-admin-page.php:392
+msgid "Permissions-Policy"
+msgstr ""
+
+#: includes/class-admin-page.php:392
+msgid "Restricts access to browser features such as camera, microphone, and geolocation."
+msgstr ""
+
+#: includes/class-admin-page.php:393
+msgid "Rules"
+msgstr ""
+
+#: includes/class-admin-page.php:393
+msgid "Set which browser capabilities are allowed or denied for this site and embedded contexts, such as camera, microphone, or geolocation."
+msgstr ""
+
+#: includes/class-admin-page.php:407
+msgid "Cross-Origin-Opener-Policy (COOP)"
+msgstr ""
+
+#: includes/class-admin-page.php:410
+msgid "COOP"
+msgstr ""
+
+#: includes/class-admin-page.php:410
+msgid "Isolates this page from cross-origin windows and popups, which helps reduce risky interactions between browsing contexts."
+msgstr ""
+
+#: includes/class-admin-page.php:415
+msgid "Choose how isolated this page should be from cross-origin windows and popups opened alongside it."
+msgstr ""
+
+#: includes/class-admin-page.php:418
+msgid "Strong isolation"
+msgstr ""
+
+#: includes/class-admin-page.php:419
+msgid "Isolation with popups allowed"
+msgstr ""
+
+#: includes/class-admin-page.php:420
+msgid "No isolation"
+msgstr ""
+
+#: includes/class-admin-page.php:428
+msgid "Cross-Origin-Embedder-Policy (COEP)"
+msgstr ""
+
+#: includes/class-admin-page.php:431
+msgid "COEP"
+msgstr ""
+
+#: includes/class-admin-page.php:431
+msgid "Requires explicit permission for cross-origin resources before the browser can embed them in this page."
+msgstr ""
+
+#: includes/class-admin-page.php:436
+msgid "Choose whether cross-origin resources need explicit opt-in before the browser is allowed to load them into this page."
+msgstr ""
+
+#: includes/class-admin-page.php:439
+msgid "Require explicit cross-origin permission"
+msgstr ""
+
+#: includes/class-admin-page.php:440
+msgid "Allow credentialless cross-origin loads"
+msgstr ""
+
+#: includes/class-admin-page.php:441
+msgid "No embedder protection"
+msgstr ""
+
+#: includes/class-admin-page.php:449
+msgid "Cross-Origin-Resource-Policy (CORP)"
+msgstr ""
+
+#: includes/class-admin-page.php:452
+msgid "CORP"
+msgstr ""
+
+#: includes/class-admin-page.php:452
+msgid "Controls which external origins are allowed to load and read resources served by your site."
+msgstr ""
+
+#: includes/class-admin-page.php:457
+msgid "Choose which origins are allowed to consume resources served by this site, such as scripts, images, and other assets."
+msgstr ""
+
+#: includes/class-admin-page.php:460
+msgid "Only same origin can read resources"
+msgstr ""
+
+#: includes/class-admin-page.php:461
+msgid "Only same site can read resources"
+msgstr ""
+
+#: includes/class-admin-page.php:462
+msgid "Allow any origin to read resources"
+msgstr ""
+
+#: includes/class-admin-page.php:470
+#: includes/class-admin-page.php:473
+msgid "Clear-Site-Data"
+msgstr ""
+
+#: includes/class-admin-page.php:473
+msgid "Use carefully. This header can clear client-side data."
+msgstr ""
+
+#: includes/class-admin-page.php:474
+msgid "Clear-Site-Data directives"
+msgstr ""
+
+#: includes/class-admin-page.php:474
+msgid "Choose which browser-side data types should be cleared when this header is sent, such as cache, cookies, storage, or execution contexts."
+msgstr ""
+
+#: includes/class-admin-page.php:496
+msgid "Potential conflicts were detected between Header Fortress and another source of security headers, such as a plugin, the server, or a CDN."
+msgstr ""
+
+#: includes/class-admin-page.php:507
+msgid "Managed by plugin"
+msgstr ""
+
+#: includes/class-admin-page.php:507
+msgid "Not managed by plugin"
+msgstr ""
+
+#: includes/class-admin-page.php:509
+msgid "Present on live response"
+msgstr ""
+
+#: includes/class-admin-page.php:509
+msgid "Missing from live response"
+msgstr ""
+
+#: includes/class-admin-page.php:524
+msgid "Live"
+msgstr ""
+
+#: includes/class-admin-page.php:533
+msgid "Target URL:"
+msgstr ""
+
+#: includes/class-admin-page.php:534
+msgid "Last scan:"
+msgstr ""
+
+#: includes/class-admin-page.php:536
+msgid "HTTP status:"
+msgstr ""
+
+#: includes/class-admin-page.php:540
+msgid "Refresh scan"
+msgstr ""
+
+#: includes/class-admin-page.php:561
+msgid "Reporting Controls"
+msgstr ""
+
+#: includes/class-admin-page.php:564
+msgid "CSP reporting directives"
+msgstr ""
+
+#: includes/class-admin-page.php:564
+msgid "Appends report-uri and optionally report-to directives to the CSP policy."
+msgstr ""
+
+#: includes/class-admin-page.php:565
+msgid "Report-To"
+msgstr ""
+
+#: includes/class-admin-page.php:565
+msgid "Sends a Report-To header pointing to the built-in reporting endpoint."
+msgstr ""
+
+#: includes/class-admin-page.php:566
+msgid "Report-To group"
+msgstr ""
+
+#: includes/class-admin-page.php:566
+msgid "Sets the reporting group name browsers should use when sending reports to the endpoint configured by this plugin."
+msgstr ""
+
+#: includes/class-admin-page.php:567
+msgid "Report-To max-age"
+msgstr ""
+
+#: includes/class-admin-page.php:567
+msgid "Defines how long browsers should cache this reporting group before requesting updated instructions."
+msgstr ""
+
+#: includes/class-admin-page.php:568
+msgid "NEL"
+msgstr ""
+
+#: includes/class-admin-page.php:568
+msgid "Sends the Network Error Logging header."
+msgstr ""
+
+#: includes/class-admin-page.php:569
+msgid "NEL max-age"
+msgstr ""
+
+#: includes/class-admin-page.php:569
+msgid "Defines how long browsers should keep sending network error reports under this NEL policy."
+msgstr ""
+
+#: includes/class-admin-page.php:570
+msgid "NEL include_subdomains"
+msgstr ""
+
+#: includes/class-admin-page.php:570
+msgid "Extends network error reporting to subdomains that share this policy."
+msgstr ""
+
+#: includes/class-admin-page.php:573
+msgid "Reporting Endpoint"
+msgstr ""
+
+#: includes/class-admin-page.php:575
+msgid "This endpoint stores recent, deduplicated CSP reports inside WordPress so you can review them below."
+msgstr ""
+
+#: includes/class-admin-page.php:576
+msgid "Save reporting settings"
+msgstr ""
+
+#: includes/class-admin-page.php:579
+msgid "Stored Reports"
+msgstr ""
+
+#: includes/class-admin-page.php:582
+msgid "Clear stored reports"
+msgstr ""
+
+#: includes/class-admin-page.php:585
+msgid "Reporting endpoint:"
+msgstr ""
+
+#: includes/class-admin-page.php:586
+msgid "Only recent, deduplicated reports are stored to reduce noise and unnecessary writes."
+msgstr ""
+
+#: includes/class-admin-page.php:588
+msgid "No CSP reports have been stored yet."
+msgstr ""
+
+#: includes/class-admin-page.php:593
+msgid "Time"
+msgstr ""
+
+#: includes/class-admin-page.php:594
+msgid "IP"
+msgstr ""
+
+#: includes/class-admin-page.php:595
+msgid "Payload"
+msgstr ""
+
+#: includes/class-admin-page.php:624
+msgid "1. Least restrictive"
+msgstr ""
+
+#: includes/class-admin-page.php:625
+msgid "2. Low restriction"
+msgstr ""
+
+#: includes/class-admin-page.php:626
+msgid "3. Compatibility oriented"
+msgstr ""
+
+#: includes/class-admin-page.php:627
+msgid "4. Privacy oriented"
+msgstr ""
+
+#: includes/class-admin-page.php:628
+msgid "5. Medium restriction"
+msgstr ""
+
+#: includes/class-admin-page.php:629
+msgid "6. Most restrictive"
+msgstr ""
+
+#: includes/class-admin-page.php:633
+#: includes/class-admin-page.php:716
+msgid "Tools"
+msgstr ""
+
+#: includes/class-admin-page.php:634
+msgid "Export settings, import a JSON configuration, or reset everything back to defaults."
+msgstr ""
+
+#: includes/class-admin-page.php:637
+#: includes/class-admin-page.php:642
+msgid "Security presets"
+msgstr ""
+
+#: includes/class-admin-page.php:638
+msgid "Apply a curated preset as a starting point, then fine-tune the details in the tabs above."
+msgstr ""
+
+#: includes/class-admin-page.php:662
+msgid "Apply preset"
+msgstr ""
+
+#: includes/class-admin-page.php:691
+msgid "Export settings"
+msgstr ""
+
+#: includes/class-admin-page.php:692
+msgid "Reset all Header Fortress settings to defaults?"
+msgstr ""
+
+#: includes/class-admin-page.php:692
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/class-admin-page.php:698
+msgid "Import settings JSON"
+msgstr ""
+
+#: includes/class-admin-page.php:700
+msgid "Import settings"
+msgstr ""
+
+#: includes/class-admin-page.php:714
+msgid "General"
+msgstr ""
+
+#: includes/class-admin-page.php:715
+msgid "Advanced"
+msgstr ""
+
+#: includes/class-admin-page.php:717
+msgid "Scanner"
+msgstr ""
+
+#: includes/class-admin-page.php:718
+msgid "Reports"
+msgstr ""
+
+#: includes/class-admin-page.php:738
+msgid "Security grade"
+msgstr ""
+
+#: includes/class-admin-page.php:744
+msgid "Score"
+msgstr ""
+
+#: includes/class-admin-page.php:747
+msgid "Shows the current compliance level"
+msgstr ""
+
+#: includes/class-admin-page.php:748
+msgid "between the live site response and"
+msgstr ""
+
+#: includes/class-admin-page.php:749
+msgid "the headers expected by the plugin."
+msgstr ""
+
+#: includes/class-admin-page.php:753
+msgid "Headers passing"
+msgstr ""
+
+#: includes/class-admin-page.php:756
+msgid "Counts how many expected headers"
+msgstr ""
+
+#: includes/class-admin-page.php:757
+msgid "were found with the correct value"
+msgstr ""
+
+#: includes/class-admin-page.php:758
+msgid "in the latest real response."
+msgstr ""
+
+#: includes/class-admin-page.php:762
+msgid "Conflicts"
+msgstr ""
+
+#: includes/class-admin-page.php:796
+msgid "N/A"
+msgstr ""
+
+#: includes/class-admin-page.php:798
+msgid "The grade could not be calculated"
+msgstr ""
+
+#: includes/class-admin-page.php:799
+msgid "because the scanner could not reach the site."
+msgstr ""
+
+#: includes/class-admin-page.php:802
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-admin-page.php:803
+msgid "0/0"
+msgstr ""
+
+#: includes/class-admin-page.php:806
+msgid "No conflict analysis is available"
+msgstr ""
+
+#: includes/class-admin-page.php:807
+msgid "until the scanner can fetch a valid"
+msgstr ""
+
+#: includes/class-admin-page.php:808
+msgid "response from the configured site URL."
+msgstr ""
+
+#. translators: %d: score percentage
+#: includes/class-admin-page.php:841
+msgid "This grade summarizes the current"
+msgstr ""
+
+#. translators: %d: score percentage
+#: includes/class-admin-page.php:845
+#, php-format
+msgid "header protection score: %d%%."
+msgstr ""
+
+#. translators: %d: score percentage
+#: includes/class-admin-page.php:852
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: 1: matched headers count, 2: total headers count
+#: includes/class-admin-page.php:857
+#, php-format
+msgid "%1$d/%2$d"
+msgstr ""
+
+#: includes/class-admin-page.php:863
+msgid "Flags possible interference from"
+msgstr ""
+
+#: includes/class-admin-page.php:864
+msgid "the server, CDN, or other plugins"
+msgstr ""
+
+#. translators: %s: scan timestamp
+#: includes/class-admin-page.php:867
+#, php-format
+msgid "Last scan: %s"
+msgstr ""
+
+#: includes/class-admin-page.php:1134
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+#: includes/class-admin-page.php:1165
+msgid "Ativado"
+msgstr ""
+
+#: includes/class-admin-page.php:1165
+msgid "Desativado"
+msgstr ""
+
+#: includes/class-admin-page.php:1209
+msgid "Cache"
+msgstr ""
+
+#: includes/class-admin-page.php:1210
+msgid "Cookies"
+msgstr ""
+
+#: includes/class-admin-page.php:1211
+msgid "Storage"
+msgstr ""
+
+#: includes/class-admin-page.php:1212
+msgid "Execution contexts"
+msgstr ""
+
+#: includes/class-admin-page.php:1306
+msgid "Common directives"
+msgstr ""
+
+#: includes/class-admin-page.php:1342
+msgid "Add path"
+msgstr ""
+
+#: includes/class-admin-page.php:1343
+msgid "Example: /wp-admin/admin-ajax.php"
+msgstr ""
+
+#: includes/class-admin-page.php:1344
+#: includes/class-admin-page.php:1355
+#: includes/class-admin-page.php:1413
+msgid "Remove"
+msgstr ""
+
+#: includes/class-admin-page.php:1353
+msgid "Add directive"
+msgstr ""
+
+#: includes/class-admin-page.php:1354
+msgid "Example: default-src 'self'"
+msgstr ""
+
+#: includes/class-admin-page.php:1356
+#: includes/class-admin-page.php:1358
+msgid "Directive"
+msgstr ""
+
+#: includes/class-admin-page.php:1357
+msgid "Value, for example 'self' https: or 'nonce-{nonce}'"
+msgstr ""
+
+#: includes/class-admin-page.php:1359
+msgid "Value"
+msgstr ""
+
+#: includes/class-admin-page.php:1362
+msgid "Default source"
+msgstr ""
+
+#: includes/class-admin-page.php:1367
+msgid "Scripts with nonce"
+msgstr ""
+
+#: includes/class-admin-page.php:1372
+msgid "Styles and Google Fonts"
+msgstr ""
+
+#: includes/class-admin-page.php:1377
+msgid "Font files"
+msgstr ""
+
+#: includes/class-admin-page.php:1382
+msgid "Images and data URLs"
+msgstr ""
+
+#: includes/class-admin-page.php:1387
+msgid "AJAX and APIs"
+msgstr ""
+
+#: includes/class-admin-page.php:1392
+msgid "Block object embeds"
+msgstr ""
+
+#: includes/class-admin-page.php:1397
+msgid "Prevent framing"
+msgstr ""
+
+#: includes/class-admin-page.php:1402
+msgid "Upgrade insecure requests"
+msgstr ""
+
+#: includes/class-admin-page.php:1411
+msgid "Add rule"
+msgstr ""
+
+#: includes/class-admin-page.php:1412
+msgid "Example: camera=()"
+msgstr ""
+
+#: includes/class-admin-page.php:1414
+#: includes/class-admin-page.php:1416
+msgid "Feature"
+msgstr ""
+
+#: includes/class-admin-page.php:1415
+msgid "Allowed origins, for example () or (self \"https://example.com\")"
+msgstr ""
+
+#: includes/class-admin-page.php:1417
+msgid "Allowed origins"
+msgstr ""
+
+#: includes/class-admin-page.php:1420
+msgid "Block camera"
+msgstr ""
+
+#: includes/class-admin-page.php:1425
+msgid "Block microphone"
+msgstr ""
+
+#: includes/class-admin-page.php:1430
+msgid "Block geolocation"
+msgstr ""
+
+#: includes/class-admin-page.php:1435
+msgid "Block payment"
+msgstr ""
+
+#: includes/class-admin-page.php:1440
+msgid "Block USB"
+msgstr ""
+
+#: includes/class-admin-page.php:1445
+msgid "Block fullscreen"
+msgstr ""
+
+#: includes/class-admin-page.php:1450
+msgid "Allow fullscreen on same origin"
+msgstr ""
+
+#. translators: %s: header name
+#: includes/class-scanner.php:154
+#, php-format
+msgid "%s appears multiple times in the response. Another plugin, the server, or a CDN may also be managing this header."
+msgstr ""
+
+#. translators: %s: header name
+#: includes/class-scanner.php:182
+#, php-format
+msgid "%s is missing from the response even though the plugin expects to send it. Another plugin, the server, or a CDN may be overriding or bypassing WordPress headers."
+msgstr ""
+
+#. translators: %s: header name
+#: includes/class-scanner.php:190
+#, php-format
+msgid "%s differs from the value generated by Header Fortress. Another plugin, the server, or a CDN may be rewriting this header."
+msgstr ""
+
+#: includes/class-settings.php:241
+msgid "Minimum"
+msgstr ""
+
+#: includes/class-settings.php:242
+msgid "Essential baseline with the lowest expected compatibility impact."
+msgstr ""
+
+#: includes/class-settings.php:246
+msgid "Balanced"
+msgstr ""
+
+#: includes/class-settings.php:247
+msgid "Recommended default for most WordPress sites, balancing protection and compatibility."
+msgstr ""
+
+#: includes/class-settings.php:251
+msgid "Compatibility-first"
+msgstr ""
+
+#: includes/class-settings.php:252
+msgid "Keeps protection conservative for sites that depend on many third-party scripts, embeds, and legacy integrations."
+msgstr ""
+
+#: includes/class-settings.php:256
+msgid "Privacy-focused"
+msgstr ""
+
+#: includes/class-settings.php:257
+msgid "Reduces metadata leakage and browser feature exposure without going fully strict on isolation."
+msgstr ""
+
+#: includes/class-settings.php:261
+msgid "Report-Only rollout"
+msgstr ""
+
+#: includes/class-settings.php:262
+msgid "Keeps protections conservative while enabling reporting for CSP rollout and tuning."
+msgstr ""
+
+#: includes/class-settings.php:266
+msgid "Strict"
+msgstr ""
+
+#: includes/class-settings.php:267
+msgid "Turns on stronger isolation and reporting. Review carefully before production use."
+msgstr ""
