@@ -16,9 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: header-fortress.php
-#: includes/class-admin-page.php:49
-#: includes/class-admin-page.php:50
-#: includes/class-admin-page.php:79
+#: includes/class-admin-page.php:75
+#: includes/class-admin-page.php:76
+#: includes/class-admin-page.php:135
 msgid "Header Fortress"
 msgstr "Header Fortress"
 
@@ -32,1194 +32,963 @@ msgstr "Gerencia headers de segurança, CSP com nonce dinâmico e configuraçõe
 msgid "Rafa Santos"
 msgstr "Rafa Santos"
 
-#. Author URI of the plugin
+#. Plugin URI of the plugin
 #: header-fortress.php
 msgid "https://spotren.com/gutenboy-files/"
 msgstr "https://spotren.com/gutenboy-files/"
 
-#: includes/class-admin-page.php:63
+#: includes/class-admin-page.php:114
 msgid "Settings"
 msgstr "Configurações"
 
-#: includes/class-admin-page.php:196
-msgid "Enable plugin"
-msgstr "Ativar plugin"
-
-#: includes/class-admin-page.php:196
+#: includes/class-admin-page.php:310
 msgid "Enables or disables all headers managed by this plugin."
 msgstr "Liga ou desliga todos os headers gerenciados por este plugin."
 
-#: includes/class-admin-page.php:197
+#: includes/class-admin-page.php:311
 msgid "Frontend only"
 msgstr "Somente frontend"
 
-#: includes/class-admin-page.php:197
+#: includes/class-admin-page.php:311
 msgid "Prevents headers from being sent in wp-admin and internal WordPress screens."
 msgstr "Evita o envio de headers no wp-admin e em telas internas do WordPress."
 
-#: includes/class-admin-page.php:198
+#: includes/class-admin-page.php:312
 msgid "Excluded paths"
 msgstr "Caminhos excluídos"
 
-#: includes/class-admin-page.php:198
-msgid "One path per line. Example: /wp-admin/admin-ajax.php"
-msgstr "Um caminho por linha. Exemplo: /wp-admin/admin-ajax.php"
-
-#: includes/class-admin-page.php:202
+#: includes/class-admin-page.php:316
 msgid "Content Security Policy"
 msgstr "Content Security Policy"
 
-#: includes/class-admin-page.php:205
-msgid "Enable CSP"
-msgstr "Ativar CSP"
-
-#: includes/class-admin-page.php:205
+#: includes/class-admin-page.php:319
 msgid "Sends the CSP policy on frontend requests."
 msgstr "Envia a política CSP nas requisições do frontend."
 
-#: includes/class-admin-page.php:206
+#: includes/class-admin-page.php:320
 msgid "Report-Only mode"
 msgstr "Modo Report-Only"
 
-#: includes/class-admin-page.php:206
+#: includes/class-admin-page.php:320
 msgid "Uses Content-Security-Policy-Report-Only so you can validate changes without blocking."
 msgstr "Usa Content-Security-Policy-Report-Only para validar alterações sem bloquear."
 
-#: includes/class-admin-page.php:207
+#: includes/class-admin-page.php:321
 msgid "Inject nonce into scripts"
 msgstr "Injetar nonce nos scripts"
 
-#: includes/class-admin-page.php:207
-msgid "Adds a nonce to inline scripts and WordPress-generated script tags. Use {nonce} in the policy below."
-msgstr "Adiciona nonce em scripts inline e em tags de script geradas pelo WordPress. Use {nonce} na política abaixo."
-
-#: includes/class-admin-page.php:209
+#: includes/class-admin-page.php:322
 msgid "CSP policy"
 msgstr "Política CSP"
 
-#: includes/class-admin-page.php:209
-msgid "Use {nonce} where the dynamic nonce should be injected."
-msgstr "Use {nonce} onde o nonce dinâmico deve ser inserido."
-
-#: includes/class-admin-page.php:216
-msgid "Enable HSTS"
-msgstr "Ativar HSTS"
-
-#: includes/class-admin-page.php:217
+#: includes/class-admin-page.php:330
 msgid "HSTS max-age"
 msgstr "HSTS max-age"
 
-#: includes/class-admin-page.php:217
-#: includes/class-admin-page.php:254
-#: includes/class-admin-page.php:256
-msgid "Value in seconds."
-msgstr "Valor em segundos."
-
-#: includes/class-admin-page.php:218
+#: includes/class-admin-page.php:331
 msgid "HSTS includeSubDomains"
 msgstr "HSTS includeSubDomains"
 
-#: includes/class-admin-page.php:219
+#: includes/class-admin-page.php:332
 msgid "HSTS preload"
 msgstr "HSTS preload"
 
-#: includes/class-admin-page.php:220
-msgid "Enable X-Frame-Options"
-msgstr "Ativar X-Frame-Options"
-
-#: includes/class-admin-page.php:221
-msgid "X-Frame-Options value"
-msgstr "Valor de X-Frame-Options"
-
-#: includes/class-admin-page.php:222
-msgid "Enable X-Content-Type-Options"
-msgstr "Ativar X-Content-Type-Options"
-
-#: includes/class-admin-page.php:223
-msgid "X-Content-Type-Options value"
-msgstr "Valor de X-Content-Type-Options"
-
-#: includes/class-admin-page.php:223
-msgid "This should usually remain set to nosniff."
-msgstr "Normalmente isso deve permanecer como nosniff."
-
-#: includes/class-admin-page.php:224
-msgid "Enable Referrer-Policy"
-msgstr "Ativar Referrer-Policy"
-
-#: includes/class-admin-page.php:225
-msgid "Referrer-Policy value"
-msgstr "Valor de Referrer-Policy"
-
-#: includes/class-admin-page.php:226
-msgid "Enable Permissions-Policy"
-msgstr "Ativar Permissions-Policy"
-
-#: includes/class-admin-page.php:227
-msgid "Permissions-Policy value"
-msgstr "Valor de Permissions-Policy"
-
-#: includes/class-admin-page.php:227
-msgid "Example: camera=(), microphone=(), geolocation=()"
-msgstr "Exemplo: camera=(), microphone=(), geolocation=()"
-
-#: includes/class-settings.php:127
+#: includes/class-settings.php:241
 msgid "Minimum"
 msgstr "Mínimo"
 
-#: includes/class-settings.php:128
-msgid "Safe defaults for most WordPress sites without aggressive breakage risk."
-msgstr "Padrões seguros para a maioria dos sites WordPress sem risco agressivo de quebra."
-
-#: includes/class-settings.php:132
+#: includes/class-settings.php:266
 msgid "Strict"
 msgstr "Restrito"
 
-#: includes/class-settings.php:133
+#: includes/class-settings.php:267
 msgid "Turns on stronger isolation and reporting. Review carefully before production use."
 msgstr "Ativa isolamento e relatórios mais fortes. Revise com cuidado antes de usar em produção."
 
-#: includes/class-settings.php:137
+#: includes/class-settings.php:261
 msgid "Report-Only rollout"
 msgstr "Implantação Report-Only"
 
-#: includes/class-settings.php:138
+#: includes/class-settings.php:262
 msgid "Keeps protections conservative while enabling reporting for CSP rollout and tuning."
 msgstr "Mantém proteções conservadoras enquanto habilita relatórios para rollout e ajuste da CSP."
 
-#: includes/class-admin-page.php:80
+#: includes/class-admin-page.php:136
 msgid "Configure security headers, CSP, reporting, and operational checks from one place."
 msgstr "Configure headers de segurança, CSP, relatórios e verificações operacionais em um só lugar."
 
-#: includes/class-admin-page.php:208
-msgid "Enable CSP reporting directives"
-msgstr "Ativar diretivas de relatório da CSP"
-
-#: includes/class-admin-page.php:208
+#: includes/class-admin-page.php:564
 msgid "Appends report-uri and optionally report-to directives to the CSP policy."
 msgstr "Adiciona as diretivas report-uri e opcionalmente report-to à política CSP."
 
-#: includes/class-admin-page.php:213
-msgid "Core Headers"
-msgstr "Headers principais"
-
-#: includes/class-admin-page.php:219
+#: includes/class-admin-page.php:332
 msgid "Enable only if the domain meets preload list requirements."
 msgstr "Ative somente se o domínio cumprir os requisitos da preload list."
 
-#: includes/class-admin-page.php:235
-msgid "Cross-Origin Isolation"
-msgstr "Isolamento cross-origin"
-
-#: includes/class-admin-page.php:238
-msgid "Enable COOP"
-msgstr "Ativar COOP"
-
-#: includes/class-admin-page.php:390
+#: includes/class-admin-page.php:410
 msgid "Isolates this page from cross-origin windows and popups, which helps reduce risky interactions between browsing contexts."
 msgstr "Isola esta página de janelas e pop-ups cross-origin, o que ajuda a reduzir interações arriscadas entre contextos de navegação."
 
-#: includes/class-admin-page.php:239
-msgid "COOP value"
-msgstr "Valor de COOP"
-
-#: includes/class-admin-page.php:240
-msgid "Enable COEP"
-msgstr "Ativar COEP"
-
-#: includes/class-admin-page.php:391
+#: includes/class-admin-page.php:431
 msgid "Requires explicit permission for cross-origin resources before the browser can embed them in this page."
 msgstr "Exige permissão explícita para recursos cross-origin antes que o navegador possa incorporá-los nesta página."
 
-#: includes/class-admin-page.php:241
-msgid "COEP value"
-msgstr "Valor de COEP"
-
-#: includes/class-admin-page.php:242
-msgid "Enable CORP"
-msgstr "Ativar CORP"
-
-#: includes/class-admin-page.php:392
+#: includes/class-admin-page.php:452
 msgid "Controls which external origins are allowed to load and read resources served by your site."
 msgstr "Controla quais origens externas podem carregar e ler recursos servidos pelo seu site."
 
-#: includes/class-admin-page.php:243
-msgid "CORP value"
-msgstr "Valor de CORP"
-
-#: includes/class-admin-page.php:247
-msgid "Operational Headers"
-msgstr "Headers operacionais"
-
-#: includes/class-admin-page.php:250
-msgid "Enable Clear-Site-Data"
-msgstr "Ativar Clear-Site-Data"
-
-#: includes/class-admin-page.php:250
+#: includes/class-admin-page.php:473
 msgid "Use carefully. This header can clear client-side data."
 msgstr "Use com cuidado. Este header pode limpar dados do cliente."
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1342
 msgid "Add path"
 msgstr "Adicionar caminho"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1353
 msgid "Add directive"
 msgstr "Adicionar diretiva"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1356
+#: includes/class-admin-page.php:1358
 msgid "Directive"
 msgstr "Diretiva"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1359
 msgid "Value"
 msgstr "Valor"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1357
 msgid "Value, for example 'self' https: or 'nonce-{nonce}'"
 msgstr "Valor, por exemplo 'self' https: ou 'nonce-{nonce}'"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1411
 msgid "Add rule"
 msgstr "Adicionar regra"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1414
+#: includes/class-admin-page.php:1416
 msgid "Feature"
 msgstr "Recurso"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1417
 msgid "Allowed origins"
 msgstr "Origens permitidas"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1415
 msgid "Allowed origins, for example () or (self \"https://example.com\")"
 msgstr "Origens permitidas, por exemplo () ou (self \"https://example.com\")"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1306
 msgid "Common directives"
 msgstr "Diretivas comuns"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1362
 msgid "Default source"
 msgstr "Origem padrão"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1367
 msgid "Scripts with nonce"
 msgstr "Scripts com nonce"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1372
 msgid "Styles and Google Fonts"
 msgstr "Estilos e Google Fonts"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1377
 msgid "Font files"
 msgstr "Arquivos de fonte"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1382
 msgid "Images and data URLs"
 msgstr "Imagens e URLs data"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1387
 msgid "AJAX and APIs"
 msgstr "AJAX e APIs"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1392
 msgid "Block object embeds"
 msgstr "Bloquear embeds de objeto"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1397
 msgid "Prevent framing"
 msgstr "Impedir enquadramento"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1402
 msgid "Upgrade insecure requests"
 msgstr "Atualizar requisições inseguras"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1420
 msgid "Block camera"
 msgstr "Bloquear câmera"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1425
 msgid "Block microphone"
 msgstr "Bloquear microfone"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1430
 msgid "Block geolocation"
 msgstr "Bloquear geolocalização"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1435
 msgid "Block payment"
 msgstr "Bloquear pagamento"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1440
 msgid "Block USB"
 msgstr "Bloquear USB"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1445
 msgid "Block fullscreen"
 msgstr "Bloquear tela cheia"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1450
 msgid "Allow fullscreen on same origin"
 msgstr "Permitir tela cheia na mesma origem"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:307
 msgid "Plugin Behavior"
 msgstr "Comportamento do plugin"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:326
 msgid "Strict-Transport-Security (HSTS)"
 msgstr "Strict-Transport-Security (HSTS)"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:343
+#: includes/class-admin-page.php:370
+#: includes/class-admin-page.php:414
+#: includes/class-admin-page.php:435
+#: includes/class-admin-page.php:456
 msgid "Behavior"
 msgstr "Comportamento"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:393
 msgid "Rules"
 msgstr "Regras"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:407
 msgid "Cross-Origin-Opener-Policy (COOP)"
 msgstr "Cross-Origin-Opener-Policy (COOP)"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:428
 msgid "Cross-Origin-Embedder-Policy (COEP)"
 msgstr "Cross-Origin-Embedder-Policy (COEP)"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:449
 msgid "Cross-Origin-Resource-Policy (CORP)"
 msgstr "Cross-Origin-Resource-Policy (CORP)"
 
-#: includes/class-admin-page.php
-msgid "Network Error Logging (NEL)"
-msgstr "Network Error Logging (NEL)"
-
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:474
 msgid "Choose which browser-side data types should be cleared when this header is sent, such as cache, cookies, storage, or execution contexts."
 msgstr "Escolha quais tipos de dados no navegador devem ser limpos quando este header for enviado, como cache, cookies, storage ou contextos de execução."
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1209
 msgid "Cache"
 msgstr "Cache"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1210
 msgid "Cookies"
 msgstr "Cookies"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1211
 msgid "Storage"
 msgstr "Storage"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:1212
 msgid "Execution contexts"
 msgstr "Contextos de execução"
 
-#: includes/class-admin-page.php
-msgid "Reporting controls are configured in the Reports tab so setup and collected events stay together."
-msgstr "Os controles de relatório são configurados na aba Relatórios para que a configuração e os eventos coletados fiquem juntos."
-
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:561
 msgid "Reporting Controls"
 msgstr "Controles de relatório"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:575
 msgid "This endpoint stores recent, deduplicated CSP reports inside WordPress so you can review them below."
 msgstr "Este endpoint armazena relatórios CSP recentes e deduplicados dentro do WordPress para que você possa revisá-los abaixo."
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:576
 msgid "Save reporting settings"
 msgstr "Salvar configurações de relatório"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:579
 msgid "Stored Reports"
 msgstr "Relatórios armazenados"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:507
 msgid "Managed by plugin"
 msgstr "Gerenciado pelo plugin"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:507
 msgid "Not managed by plugin"
 msgstr "Não gerenciado pelo plugin"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:509
 msgid "Present on live response"
 msgstr "Presente na resposta real"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:509
 msgid "Missing from live response"
 msgstr "Ausente na resposta real"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:310
+#: includes/class-admin-page.php:519
 msgid "Plugin"
 msgstr "Plugin"
 
-#: includes/class-admin-page.php
+#: includes/class-admin-page.php:524
 msgid "Live"
 msgstr "Real"
 
-#: includes/class-admin-page.php:251
-msgid "Clear-Site-Data value"
-msgstr "Valor de Clear-Site-Data"
-
-#: includes/class-admin-page.php:251
-msgid "Example: \"cache\", \"cookies\", \"storage\""
-msgstr "Exemplo: \"cache\", \"cookies\", \"storage\""
-
-#: includes/class-admin-page.php:252
-msgid "Enable Report-To"
-msgstr "Ativar Report-To"
-
-#: includes/class-admin-page.php:252
+#: includes/class-admin-page.php:565
 msgid "Sends a Report-To header pointing to the built-in reporting endpoint."
 msgstr "Envia um header Report-To apontando para o endpoint interno de relatórios."
 
-#: includes/class-admin-page.php:253
+#: includes/class-admin-page.php:566
 msgid "Report-To group"
 msgstr "Grupo do Report-To"
 
-#: includes/class-admin-page.php:253
-msgid "Used by Report-To and optional CSP report-to directive."
-msgstr "Usado pelo Report-To e pela diretiva opcional report-to da CSP."
-
-#: includes/class-admin-page.php:254
+#: includes/class-admin-page.php:567
 msgid "Report-To max-age"
 msgstr "max-age do Report-To"
 
-#: includes/class-admin-page.php:255
-msgid "Enable NEL"
-msgstr "Ativar NEL"
-
-#: includes/class-admin-page.php:255
+#: includes/class-admin-page.php:568
 msgid "Sends the Network Error Logging header."
 msgstr "Envia o header Network Error Logging."
 
-#: includes/class-admin-page.php:256
+#: includes/class-admin-page.php:569
 msgid "NEL max-age"
 msgstr "max-age do NEL"
 
-#: includes/class-admin-page.php:257
+#: includes/class-admin-page.php:570
 msgid "NEL include_subdomains"
 msgstr "NEL include_subdomains"
 
-#: includes/class-admin-page.php:261
+#: includes/class-admin-page.php:573
 msgid "Reporting Endpoint"
 msgstr "Endpoint de relatórios"
 
-#: includes/class-admin-page.php:263
-msgid "This endpoint stores recent CSP reports inside WordPress so you can review them in the Reports tab."
-msgstr "Este endpoint armazena relatórios recentes de CSP no WordPress para revisão na aba Relatórios."
-
-#: includes/class-admin-page.php:272
+#: includes/class-admin-page.php:540
 msgid "Refresh scan"
 msgstr "Atualizar varredura"
 
-#: includes/class-admin-page.php:275
+#: includes/class-admin-page.php:533
 msgid "Target URL:"
 msgstr "URL alvo:"
 
-#: includes/class-admin-page.php:276
+#: includes/class-admin-page.php:534
 msgid "Last scan:"
 msgstr "Última varredura:"
 
-#: includes/class-admin-page.php:280
+#: includes/class-admin-page.php:536
 msgid "HTTP status:"
 msgstr "Status HTTP:"
 
-#: includes/class-admin-page.php:284
-msgid "Header"
-msgstr "Header"
-
-#: includes/class-admin-page.php:285
-msgid "Status"
-msgstr "Status"
-
-#: includes/class-admin-page.php:286
-msgid "Expected"
-msgstr "Esperado"
-
-#: includes/class-admin-page.php:287
-msgid "Actual"
-msgstr "Atual"
-
-#: includes/class-admin-page.php:294
-msgid "Match"
-msgstr "Corresponde"
-
-#: includes/class-admin-page.php:294
-msgid "Different"
-msgstr "Diferente"
-
-#: includes/class-admin-page.php:294
-msgid "Missing"
-msgstr "Ausente"
-
-#: includes/class-admin-page.php:310
+#: includes/class-admin-page.php:582
 msgid "Clear stored reports"
 msgstr "Limpar relatórios armazenados"
 
-#: includes/class-admin-page.php:313
+#: includes/class-admin-page.php:585
 msgid "Reporting endpoint:"
 msgstr "Endpoint de relatórios:"
 
-#: includes/class-admin-page.php:315
+#: includes/class-admin-page.php:588
 msgid "No CSP reports have been stored yet."
 msgstr "Nenhum relatório CSP foi armazenado ainda."
 
-#: includes/class-admin-page.php:320
+#: includes/class-admin-page.php:593
 msgid "Time"
 msgstr "Hora"
 
-#: includes/class-admin-page.php:321
+#: includes/class-admin-page.php:594
 msgid "IP"
 msgstr "IP"
 
-#: includes/class-admin-page.php:322
+#: includes/class-admin-page.php:595
 msgid "Payload"
 msgstr "Payload"
 
-#: includes/class-admin-page.php:343
+#: includes/class-admin-page.php:633
+#: includes/class-admin-page.php:716
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: includes/class-admin-page.php:344
+#: includes/class-admin-page.php:634
 msgid "Export settings, import a JSON configuration, or reset everything back to defaults."
 msgstr "Exporte configurações, importe um JSON ou redefina tudo para os valores padrão."
 
-#: includes/class-admin-page.php:347
+#: includes/class-admin-page.php:637
+#: includes/class-admin-page.php:642
 msgid "Security presets"
 msgstr "Presets de segurança"
 
-#: includes/class-admin-page.php:348
+#: includes/class-admin-page.php:638
 msgid "Apply a curated preset as a starting point, then fine-tune the details in the tabs above."
 msgstr "Aplique um preset pronto como ponto de partida e depois ajuste os detalhes nas abas acima."
 
-#: includes/class-admin-page.php:357
+#: includes/class-admin-page.php:662
 msgid "Apply preset"
 msgstr "Aplicar preset"
 
-#: includes/class-admin-page.php:362
+#: includes/class-admin-page.php:691
 msgid "Export settings"
 msgstr "Exportar configurações"
 
-#: includes/class-admin-page.php:363
+#: includes/class-admin-page.php:692
 msgid "Reset all Header Fortress settings to defaults?"
 msgstr "Redefinir todas as configurações do Header Fortress para os valores padrão?"
 
-#: includes/class-admin-page.php:363
+#: includes/class-admin-page.php:692
 msgid "Reset to defaults"
 msgstr "Redefinir para padrão"
 
-#: includes/class-admin-page.php:369
+#: includes/class-admin-page.php:698
 msgid "Import settings JSON"
 msgstr "Importar JSON de configurações"
 
-#: includes/class-admin-page.php:371
+#: includes/class-admin-page.php:700
 msgid "Import settings"
 msgstr "Importar configurações"
 
-#: includes/class-admin-page.php:378
+#: includes/class-admin-page.php:714
 msgid "General"
 msgstr "Geral"
 
-#: includes/class-admin-page.php:379
+#: includes/class-admin-page.php:715
 msgid "Advanced"
 msgstr "Avançado"
 
-#: includes/class-admin-page.php:380
+#: includes/class-admin-page.php:717
 msgid "Scanner"
 msgstr "Scanner"
 
-#: includes/class-admin-page.php:381
+#: includes/class-admin-page.php:718
 msgid "Reports"
 msgstr "Relatórios"
 
-#: includes/class-admin-page.php:395
-msgid "Core protection"
-msgstr "Proteção principal"
-
-#: includes/class-admin-page.php:396
-#: includes/class-admin-page.php:408
-msgid "Enabled"
-msgstr "Ativado"
-
-#: includes/class-admin-page.php:396
-#: includes/class-admin-page.php:408
-msgid "Disabled"
-msgstr "Desativado"
-
-#: includes/class-admin-page.php:399
-msgid "CSP mode"
-msgstr "Modo CSP"
-
-#: includes/class-admin-page.php:400
-msgid "Off"
-msgstr "Desligado"
-
-#: includes/class-admin-page.php:400
-msgid "Report-Only"
-msgstr "Report-Only"
-
-#: includes/class-admin-page.php:400
-msgid "Enforced"
-msgstr "Aplicado"
-
-#: includes/class-admin-page.php:403
-msgid "Advanced headers"
-msgstr "Headers avançados"
-
-#: includes/class-admin-page.php:404
-msgid "Active"
-msgstr "Ativo"
-
-#: includes/class-admin-page.php:404
-msgid "Inactive"
-msgstr "Inativo"
-
-#: includes/class-admin-page.php:407
-msgid "Reporting"
-msgstr "Relatorios"
-
-#: includes/class-admin-page.php:175
+#: includes/class-admin-page.php:278
 msgid "Settings reset to defaults."
 msgstr "Configurações redefinidas para os valores padrão."
 
-#: includes/class-admin-page.php:176
+#: includes/class-admin-page.php:279
 msgid "Settings imported successfully."
 msgstr "Configurações importadas com sucesso."
 
-#: includes/class-admin-page.php:177
+#: includes/class-admin-page.php:280
 msgid "The imported JSON could not be parsed."
 msgstr "Não foi possível interpretar o JSON importado."
 
-#: includes/class-admin-page.php:178
+#: includes/class-admin-page.php:281
 msgid "Preset applied successfully."
 msgstr "Preset aplicado com sucesso."
 
-#: includes/class-admin-page.php:179
+#: includes/class-admin-page.php:282
 msgid "The selected preset is invalid."
 msgstr "O preset selecionado é inválido."
 
-#: includes/class-admin-page.php:180
+#: includes/class-admin-page.php:283
 msgid "Stored reports were cleared."
 msgstr "Os relatórios armazenados foram limpos."
 
-#: includes/class-admin-page.php:181
+#: includes/class-admin-page.php:284
 msgid "Scanner cache refreshed."
 msgstr "O cache do scanner foi atualizado."
 
-#: includes/class-admin-page.php:442
+#: includes/class-admin-page.php:1134
 msgid "You are not allowed to perform this action."
 msgstr "Você não tem permissão para executar esta ação."
 
-#: includes/class-admin-page.php:216
+#: includes/class-admin-page.php:329
 msgid "Only sent when the current request is using HTTPS."
 msgstr "Só enviado quando a requisição atual estiver usando HTTPS."
 
-#: includes/class-admin-page.php:218
+#: includes/class-admin-page.php:331
 msgid "Extends HSTS protection to all subdomains under the current domain."
 msgstr "Estende a proteção HSTS para todos os subdomínios sob o domínio atual."
 
-#: includes/class-admin-page.php:220
+#: includes/class-admin-page.php:339
 msgid "Controls whether other sites are allowed to embed your pages in frames."
 msgstr "Controla se outros sites podem incorporar suas páginas em frames."
 
-#: includes/class-admin-page.php:221
-msgid "Choose how strictly framing should be blocked for this site."
-msgstr "Escolha o nível de bloqueio para incorporação em frames neste site."
-
-#: includes/class-admin-page.php:222
+#: includes/class-admin-page.php:359
 msgid "Prevents browsers from guessing file types differently from what the server declares."
 msgstr "Impede que os navegadores tentem adivinhar tipos de arquivo de forma diferente do que o servidor declarou."
 
-#: includes/class-admin-page.php:224
+#: includes/class-admin-page.php:366
 msgid "Controls how much referral information the browser sends when users leave your site."
 msgstr "Controla quanta informação de referência o navegador envia quando usuários saem do seu site."
 
-#: includes/class-admin-page.php:225
-msgid "Select the privacy level for referrer data shared with other origins."
-msgstr "Selecione o nível de privacidade para os dados de referer compartilhados com outras origens."
-
-#: includes/class-admin-page.php:226
+#: includes/class-admin-page.php:392
 msgid "Restricts access to browser features such as camera, microphone, and geolocation."
 msgstr "Restringe o acesso a recursos do navegador, como câmera, microfone e geolocalização."
 
-#: includes/class-admin-page.php:239
-msgid "Defines how this page isolates its browsing context from cross-origin windows."
-msgstr "Define como esta página isola seu contexto de navegação de janelas cross-origin."
-
-#: includes/class-admin-page.php:241
-msgid "Determines whether this page can load cross-origin resources without explicit permission."
-msgstr "Determina se esta página pode carregar recursos cross-origin sem permissão explícita."
-
-#: includes/class-admin-page.php:243
-msgid "Controls which external origins are allowed to read resources served by this site."
-msgstr "Controla quais origens externas podem ler recursos servidos por este site."
-
-#: includes/class-admin-page.php:254
+#: includes/class-admin-page.php:570
 msgid "Extends network error reporting to subdomains that share this policy."
 msgstr "Estende o reporte de erros de rede para subdomínios que compartilham esta política."
 
-#: includes/class-admin-page.php:260
-msgid "This endpoint stores recent, deduplicated CSP reports inside WordPress so you can review them in the Reports tab."
-msgstr "Este endpoint armazena relatórios CSP recentes e deduplicados no WordPress para que você possa revisá-los na aba Relatórios."
-
-#: includes/class-admin-page.php:273
+#: includes/class-admin-page.php:496
 msgid "Potential conflicts were detected between Header Fortress and another source of security headers, such as a plugin, the server, or a CDN."
 msgstr "Conflitos potenciais foram detectados entre o Header Fortress e outra fonte de headers de segurança, como um plugin, o servidor ou uma CDN."
 
-#: includes/class-admin-page.php:284
-msgid "OK"
-msgstr "OK"
-
-#: includes/class-admin-page.php:284
-msgid "Not OK"
-msgstr "Não OK"
-
-#: includes/class-admin-page.php:315
+#: includes/class-admin-page.php:586
 msgid "Only recent, deduplicated reports are stored to reduce noise and unnecessary writes."
 msgstr "Apenas relatórios recentes e deduplicados são armazenados para reduzir ruído e escritas desnecessárias."
 
-#: includes/class-admin-page.php:363
+#: includes/class-admin-page.php:738
 msgid "Security grade"
 msgstr "Nota de segurança"
 
-#: includes/class-admin-page.php:369
+#: includes/class-admin-page.php:744
 msgid "Score"
 msgstr "Pontuação"
 
-#: includes/class-admin-page.php:371
-msgid "Based on the latest scanner result."
-msgstr "Baseado no resultado mais recente do scanner."
-
-#: includes/class-admin-page.php:374
+#: includes/class-admin-page.php:753
 msgid "Headers passing"
 msgstr "Headers aprovados"
 
-#: includes/class-admin-page.php:376
-msgid "Expected headers currently matching the response."
-msgstr "Headers esperados que atualmente correspondem à resposta."
-
-#: includes/class-admin-page.php:379
+#: includes/class-admin-page.php:762
 msgid "Conflicts"
 msgstr "Conflitos"
 
-#: includes/class-admin-page.php:409
+#: includes/class-admin-page.php:796
 msgid "N/A"
 msgstr "N/D"
 
-#: includes/class-admin-page.php:410
-msgid "Scanner could not fetch the site response."
-msgstr "O scanner não conseguiu obter a resposta do site."
-
-#: includes/class-admin-page.php:412
+#: includes/class-admin-page.php:802
 msgid "Unavailable"
 msgstr "Indisponível"
 
-#: includes/class-admin-page.php:415
-msgid "No scanner data available yet."
-msgstr "Ainda não há dados do scanner disponíveis."
-
-#: includes/class-admin-page.php:442
-#, php-format
-msgid "%d%% after scanner checks and conflict penalties."
-msgstr "%d%% após as verificações do scanner e as penalidades por conflito."
-
-#: includes/class-admin-page.php:448
+#. translators: %d: score percentage
+#: includes/class-admin-page.php:852
 #, php-format
 msgid "%d%%"
 msgstr "%d%%"
 
-#: includes/class-admin-page.php:453
+#. translators: 1: matched headers count, 2: total headers count
+#: includes/class-admin-page.php:857
 #, php-format
 msgid "%1$d/%2$d"
 msgstr "%1$d/%2$d"
 
-#: includes/class-admin-page.php:460
+#. translators: %s: scan timestamp
+#: includes/class-admin-page.php:867
 #, php-format
 msgid "Last scan: %s"
 msgstr "Última varredura: %s"
 
+#. translators: %s: header name
 #: includes/class-scanner.php:154
 #, php-format
 msgid "%s appears multiple times in the response. Another plugin, the server, or a CDN may also be managing this header."
 msgstr "%s aparece várias vezes na resposta. Outro plugin, o servidor ou uma CDN também pode estar gerenciando este header."
 
+#. translators: %s: header name
 #: includes/class-scanner.php:182
 #, php-format
 msgid "%s is missing from the response even though the plugin expects to send it. Another plugin, the server, or a CDN may be overriding or bypassing WordPress headers."
 msgstr "%s está ausente na resposta, embora o plugin espere enviá-lo. Outro plugin, o servidor ou uma CDN pode estar sobrescrevendo ou ignorando os headers do WordPress."
 
+#. translators: %s: header name
 #: includes/class-scanner.php:190
 #, php-format
 msgid "%s differs from the value generated by Header Fortress. Another plugin, the server, or a CDN may be rewriting this header."
 msgstr "%s difere do valor gerado pelo Header Fortress. Outro plugin, o servidor ou uma CDN pode estar reescrevendo este header."
 
-#: includes/class-admin-page.php:339
+#: includes/class-admin-page.php:347
 msgid "Same origin only"
 msgstr "Apenas mesma origem"
 
-#: includes/class-admin-page.php:340
+#: includes/class-admin-page.php:348
 msgid "Block all framing"
 msgstr "Bloquear todos os frames"
 
-#: includes/class-admin-page.php:354
+#: includes/class-admin-page.php:374
 msgid "Balanced privacy"
 msgstr "Privacidade equilibrada"
 
-#: includes/class-admin-page.php:355
+#: includes/class-admin-page.php:375
 msgid "No referrer data"
 msgstr "Sem dados de referer"
 
-#: includes/class-admin-page.php:356
+#: includes/class-admin-page.php:376
 msgid "Only same origin"
 msgstr "Apenas mesma origem"
 
-#: includes/class-admin-page.php:357
+#: includes/class-admin-page.php:377
 msgid "Origin only on secure requests"
 msgstr "Apenas origem em requisições seguras"
 
-#: includes/class-admin-page.php:358
+#: includes/class-admin-page.php:378
 msgid "Origin only"
 msgstr "Apenas origem"
 
-#: includes/class-admin-page.php:359
+#: includes/class-admin-page.php:379
 msgid "Full referrer on same origin"
 msgstr "Referer completo na mesma origem"
 
-#: includes/class-admin-page.php:360
+#: includes/class-admin-page.php:380
 msgid "Legacy browser default"
 msgstr "Padrão legado do navegador"
 
-#: includes/class-admin-page.php:361
+#: includes/class-admin-page.php:381
 msgid "Send full referrer always"
 msgstr "Enviar referer completo sempre"
 
-#: includes/class-admin-page.php:391
+#: includes/class-admin-page.php:418
 msgid "Strong isolation"
 msgstr "Isolamento forte"
 
-#: includes/class-admin-page.php:392
+#: includes/class-admin-page.php:419
 msgid "Isolation with popups allowed"
 msgstr "Isolamento com pop-ups permitidos"
 
-#: includes/class-admin-page.php:393
+#: includes/class-admin-page.php:420
 msgid "No isolation"
 msgstr "Sem isolamento"
 
-#: includes/class-admin-page.php:405
+#: includes/class-admin-page.php:439
 msgid "Require explicit cross-origin permission"
 msgstr "Exigir permissão explícita para cross-origin"
 
-#: includes/class-admin-page.php:406
+#: includes/class-admin-page.php:440
 msgid "Allow credentialless cross-origin loads"
 msgstr "Permitir carregamentos cross-origin sem credenciais"
 
-#: includes/class-admin-page.php:407
+#: includes/class-admin-page.php:441
 msgid "No embedder protection"
 msgstr "Sem proteção de embedder"
 
-#: includes/class-admin-page.php:419
+#: includes/class-admin-page.php:460
 msgid "Only same origin can read resources"
 msgstr "Só a mesma origem pode ler recursos"
 
-#: includes/class-admin-page.php:420
+#: includes/class-admin-page.php:461
 msgid "Only same site can read resources"
 msgstr "Só o mesmo site pode ler recursos"
 
-#: includes/class-admin-page.php:421
+#: includes/class-admin-page.php:462
 msgid "Allow any origin to read resources"
 msgstr "Permitir que qualquer origem leia recursos"
 
-#: includes/class-admin-page.php:309
+#: includes/class-admin-page.php:312
 msgid "List the request paths where Header Fortress should stay inactive, such as endpoints, callbacks, or areas that need custom handling."
 msgstr "Liste os caminhos de requisição onde o Header Fortress deve permanecer inativo, como endpoints, callbacks ou áreas que precisam de tratamento personalizado."
 
-#: includes/class-admin-page.php:318
+#: includes/class-admin-page.php:321
 msgid "Adds a unique nonce to script tags so your CSP can allow trusted inline and enqueued scripts without opening broader script execution."
 msgstr "Adiciona um nonce único às tags de script para que sua CSP possa permitir scripts inline e enfileirados confiáveis sem abrir uma permissão mais ampla para execução de scripts."
 
-#: includes/class-admin-page.php:320
+#: includes/class-admin-page.php:322
 msgid "Define the Content Security Policy sent by the plugin. If nonce injection is enabled, place {nonce} in the script directive where the runtime nonce should appear."
 msgstr "Defina a Content Security Policy enviada pelo plugin. Se a injeção de nonce estiver ativada, coloque {nonce} na diretiva de script onde o nonce de tempo de execução deve aparecer."
 
-#: includes/class-admin-page.php:328
+#: includes/class-admin-page.php:330
 msgid "Defines how long browsers should remember to use HTTPS only for this site after the header is received."
 msgstr "Define por quanto tempo os navegadores devem lembrar de usar apenas HTTPS para este site após receberem esse header."
 
-#: includes/class-admin-page.php:336
+#: includes/class-admin-page.php:344
 msgid "Choose whether pages from this site can be embedded in frames and, if allowed, who is permitted to do it."
 msgstr "Escolha se páginas deste site podem ser incorporadas em frames e, se puderem, quem tem permissão para fazer isso."
 
-#: includes/class-admin-page.php:345
-msgid "Defines the exact browser behavior for MIME sniffing. In most cases this should stay as nosniff."
-msgstr "Define o comportamento exato do navegador para MIME sniffing. Na maioria dos casos, isso deve permanecer como nosniff."
-
-#: includes/class-admin-page.php:351
+#: includes/class-admin-page.php:371
 msgid "Choose how much URL and origin information browsers should share when users navigate away from your site."
 msgstr "Escolha quanta informação de URL e origem os navegadores devem compartilhar quando os usuários saírem do seu site."
 
-#: includes/class-admin-page.php:366
+#: includes/class-admin-page.php:393
 msgid "Set which browser capabilities are allowed or denied for this site and embedded contexts, such as camera, microphone, or geolocation."
 msgstr "Defina quais capacidades do navegador são permitidas ou negadas para este site e para contextos incorporados, como câmera, microfone ou geolocalização."
 
-#: includes/class-admin-page.php:388
+#: includes/class-admin-page.php:415
 msgid "Choose how isolated this page should be from cross-origin windows and popups opened alongside it."
 msgstr "Escolha o nível de isolamento desta página em relação a janelas cross-origin e pop-ups abertos junto com ela."
 
-#: includes/class-admin-page.php:402
+#: includes/class-admin-page.php:436
 msgid "Choose whether cross-origin resources need explicit opt-in before the browser is allowed to load them into this page."
 msgstr "Escolha se recursos cross-origin precisam de permissão explícita antes que o navegador possa carregá-los nesta página."
 
-#: includes/class-admin-page.php:416
+#: includes/class-admin-page.php:457
 msgid "Choose which origins are allowed to consume resources served by this site, such as scripts, images, and other assets."
 msgstr "Escolha quais origens podem consumir os recursos servidos por este site, como scripts, imagens e outros assets."
 
-#: includes/class-admin-page.php:432
-msgid "Specify which browser-side data types should be cleared when this header is sent, such as cache, cookies, or storage."
-msgstr "Especifique quais tipos de dados do lado do navegador devem ser limpos quando este header for enviado, como cache, cookies ou storage."
-
-#: includes/class-admin-page.php:434
+#: includes/class-admin-page.php:566
 msgid "Sets the reporting group name browsers should use when sending reports to the endpoint configured by this plugin."
 msgstr "Define o nome do grupo de relatórios que os navegadores devem usar ao enviar relatórios para o endpoint configurado por este plugin."
 
-#: includes/class-admin-page.php:435
+#: includes/class-admin-page.php:567
 msgid "Defines how long browsers should cache this reporting group before requesting updated instructions."
 msgstr "Define por quanto tempo os navegadores devem armazenar em cache este grupo de relatórios antes de solicitar instruções atualizadas."
 
-#: includes/class-admin-page.php:437
+#: includes/class-admin-page.php:569
 msgid "Defines how long browsers should keep sending network error reports under this NEL policy."
 msgstr "Define por quanto tempo os navegadores devem continuar enviando relatórios de erro de rede sob esta política de NEL."
 
-#: includes/class-admin-page.php:624
+#: includes/class-admin-page.php:747
 msgid "Shows the current compliance level"
 msgstr "Mostra o nível atual de conformidade"
 
-#: includes/class-admin-page.php:625
+#: includes/class-admin-page.php:748
 msgid "between the live site response and"
 msgstr "entre a resposta real do site e"
 
-#: includes/class-admin-page.php:626
+#: includes/class-admin-page.php:749
 msgid "the headers expected by the plugin."
 msgstr "os headers esperados pelo plugin."
 
-#: includes/class-admin-page.php:631
+#: includes/class-admin-page.php:756
 msgid "Counts how many expected headers"
 msgstr "Conta quantos headers esperados"
 
-#: includes/class-admin-page.php:632
+#: includes/class-admin-page.php:757
 msgid "were found with the correct value"
 msgstr "foram encontrados com o valor correto"
 
-#: includes/class-admin-page.php:633
+#: includes/class-admin-page.php:758
 msgid "in the latest real response."
 msgstr "na resposta real mais recente."
 
-#: includes/class-admin-page.php:666
+#: includes/class-admin-page.php:798
 msgid "The grade could not be calculated"
 msgstr "A nota não pôde ser calculada"
 
-#: includes/class-admin-page.php:667
+#: includes/class-admin-page.php:799
 msgid "because the scanner could not reach the site."
 msgstr "porque o scanner não conseguiu alcançar o site."
 
-#: includes/class-admin-page.php:673
+#: includes/class-admin-page.php:806
 msgid "No conflict analysis is available"
 msgstr "Nenhuma análise de conflito está disponível"
 
-#: includes/class-admin-page.php:674
+#: includes/class-admin-page.php:807
 msgid "until the scanner can fetch a valid"
 msgstr "até que o scanner consiga obter uma"
 
-#: includes/class-admin-page.php:675
+#: includes/class-admin-page.php:808
 msgid "response from the configured site URL."
 msgstr "resposta válida da URL configurada do site."
 
-#: includes/class-admin-page.php:700
-#, php-format
-msgid "%d%% final score after the latest"
-msgstr "%d%% de pontuação final após a última"
-
-#: includes/class-admin-page.php:704
-msgid "scanner checks and conflict penalties."
-msgstr "verificação do scanner e penalidades por conflito."
-
-#: includes/class-admin-page.php:736
+#: includes/class-admin-page.php:863
 msgid "Flags possible interference from"
 msgstr "Sinaliza possível interferência de"
 
-#: includes/class-admin-page.php:737
+#: includes/class-admin-page.php:864
 msgid "the server, CDN, or other plugins"
 msgstr "servidor, CDN ou outros plugins"
 
-#: includes/class-admin-page.php:336
-#: includes/class-admin-page.php:396
-#: includes/class-admin-page.php:451
-msgid "Show advanced options"
-msgstr "Mostrar opções avançadas"
-
-#: includes/class-admin-page.php:307
-msgid "Plugin"
-msgstr "Plugin"
-
-#: includes/class-admin-page.php:316
+#: includes/class-admin-page.php:319
 msgid "Content Security Policy (CSP)"
 msgstr "Content Security Policy (CSP)"
 
-#: includes/class-admin-page.php:319
+#: includes/class-admin-page.php:564
 msgid "CSP reporting directives"
 msgstr "Diretivas de relatório da CSP"
 
-#: includes/class-admin-page.php:327
+#: includes/class-admin-page.php:329
 msgid "HSTS"
 msgstr "HSTS"
 
-#: includes/class-admin-page.php:329
+#: includes/class-admin-page.php:336
+#: includes/class-admin-page.php:339
 msgid "X-Frame-Options"
 msgstr "X-Frame-Options"
 
-#: includes/class-admin-page.php:330
+#: includes/class-admin-page.php:356
+#: includes/class-admin-page.php:359
 msgid "X-Content-Type-Options"
 msgstr "X-Content-Type-Options"
 
-#: includes/class-admin-page.php:331
+#: includes/class-admin-page.php:363
+#: includes/class-admin-page.php:366
 msgid "Referrer-Policy"
 msgstr "Referrer-Policy"
 
-#: includes/class-admin-page.php:332
+#: includes/class-admin-page.php:389
+#: includes/class-admin-page.php:392
 msgid "Permissions-Policy"
 msgstr "Permissions-Policy"
 
-#: includes/class-admin-page.php:344
-msgid "X-Frame-Options behavior"
-msgstr "Comportamento do X-Frame-Options"
-
-#: includes/class-admin-page.php:353
-msgid "X-Content-Type-Options behavior"
-msgstr "Comportamento do X-Content-Type-Options"
-
-#: includes/class-admin-page.php:357
-msgid "Referrer-Policy behavior"
-msgstr "Comportamento do Referrer-Policy"
-
-#: includes/class-admin-page.php:372
-msgid "Permissions-Policy rules"
-msgstr "Regras da Permissions-Policy"
-
-#: includes/class-admin-page.php:390
+#: includes/class-admin-page.php:410
 msgid "COOP"
 msgstr "COOP"
 
-#: includes/class-admin-page.php:391
+#: includes/class-admin-page.php:431
 msgid "COEP"
 msgstr "COEP"
 
-#: includes/class-admin-page.php:392
+#: includes/class-admin-page.php:452
 msgid "CORP"
 msgstr "CORP"
 
-#: includes/class-admin-page.php:402
-msgid "COOP behavior"
-msgstr "Comportamento do COOP"
-
-#: includes/class-admin-page.php:415
-msgid "COEP behavior"
-msgstr "Comportamento do COEP"
-
-#: includes/class-admin-page.php:428
-msgid "CORP behavior"
-msgstr "Comportamento do CORP"
-
-#: includes/class-admin-page.php:445
+#: includes/class-admin-page.php:470
+#: includes/class-admin-page.php:473
 msgid "Clear-Site-Data"
 msgstr "Clear-Site-Data"
 
-#: includes/class-admin-page.php:446
+#: includes/class-admin-page.php:565
 msgid "Report-To"
 msgstr "Report-To"
 
-#: includes/class-admin-page.php:447
+#: includes/class-admin-page.php:568
 msgid "NEL"
 msgstr "NEL"
 
-#: includes/class-admin-page.php:454
+#: includes/class-admin-page.php:474
 msgid "Clear-Site-Data directives"
 msgstr "Diretivas do Clear-Site-Data"
 
-#: includes/class-admin-page.php:700
+#. translators: %d: score percentage
+#: includes/class-admin-page.php:841
 msgid "This grade summarizes the current"
 msgstr "Esta nota resume o nível atual"
 
-#: includes/class-admin-page.php:704
+#. translators: %d: score percentage
+#: includes/class-admin-page.php:845
 #, php-format
 msgid "header protection score: %d%%."
 msgstr "de proteção dos headers: %d%%."
 
-#: includes/class-admin-page.php:882
+#: includes/class-admin-page.php:1165
 msgid "Ativado"
 msgstr "Ativado"
 
-#: includes/class-admin-page.php:882
+#: includes/class-admin-page.php:1165
 msgid "Desativado"
 msgstr "Desativado"
 
-#: includes/class-admin-page.php:698
+#: includes/class-admin-page.php:803
 msgid "0/0"
 msgstr "0/0"
 
-#: includes/class-settings.php:186
-msgid "Minimum"
-msgstr "Mínimo"
-
-#: includes/class-settings.php:187
+#: includes/class-settings.php:242
 msgid "Essential baseline with the lowest expected compatibility impact."
 msgstr "Linha de base essencial com o menor impacto esperado de compatibilidade."
 
-#: includes/class-settings.php:191
+#: includes/class-settings.php:246
 msgid "Balanced"
 msgstr "Equilibrado"
 
-#: includes/class-settings.php:192
+#: includes/class-settings.php:247
 msgid "Recommended default for most WordPress sites, balancing protection and compatibility."
 msgstr "Padrão recomendado para a maioria dos sites WordPress, equilibrando proteção e compatibilidade."
 
-#: includes/class-settings.php:196
+#: includes/class-settings.php:251
 msgid "Compatibility-first"
 msgstr "Compatibilidade primeiro"
 
-#: includes/class-settings.php:197
+#: includes/class-settings.php:252
 msgid "Keeps protection conservative for sites that depend on many third-party scripts, embeds, and legacy integrations."
 msgstr "Mantém a proteção mais conservadora para sites que dependem de muitos scripts de terceiros, embeds e integrações legadas."
 
-#: includes/class-settings.php:201
+#: includes/class-settings.php:256
 msgid "Privacy-focused"
 msgstr "Foco em privacidade"
 
-#: includes/class-settings.php:202
+#: includes/class-settings.php:257
 msgid "Reduces metadata leakage and browser feature exposure without going fully strict on isolation."
 msgstr "Reduz o vazamento de metadados e a exposição de recursos do navegador sem adotar isolamento totalmente estrito."
 
-#: includes/class-admin-page.php:563
+#: includes/class-admin-page.php:624
 msgid "1. Least restrictive"
 msgstr "1. Menos restritivo"
 
-#: includes/class-admin-page.php:564
+#: includes/class-admin-page.php:625
 msgid "2. Low restriction"
 msgstr "2. Baixa restrição"
 
-#: includes/class-admin-page.php:565
+#: includes/class-admin-page.php:626
 msgid "3. Compatibility oriented"
 msgstr "3. Orientado à compatibilidade"
 
-#: includes/class-admin-page.php:566
+#: includes/class-admin-page.php:627
 msgid "4. Privacy oriented"
 msgstr "4. Orientado à privacidade"
 
-#: includes/class-admin-page.php:567
+#: includes/class-admin-page.php:628
 msgid "5. Medium restriction"
 msgstr "5. Restrição média"
 
-#: includes/class-admin-page.php:568
+#: includes/class-admin-page.php:629
 msgid "6. Most restrictive"
 msgstr "6. Mais restritivo"
+
+#: includes/class-admin-page.php:757
+msgid "Measures the security headers"
+msgstr "Mede os headers de segurança"
+
+#: includes/class-admin-page.php:758
+msgid "currently delivered in the final"
+msgstr "atualmente entregues na resposta final"
+
+#: includes/class-admin-page.php:759
+msgid "live response seen by visitors."
+msgstr "vista pelos visitantes."
+
+#: includes/class-admin-page.php:764
+msgid "Headers present"
+msgstr "Headers presentes"
+
+#: includes/class-admin-page.php:767
+msgid "Counts how many tracked headers"
+msgstr "Conta quantos headers monitorados"
+
+#: includes/class-admin-page.php:768
+msgid "were found in the latest final"
+msgstr "foram encontrados na resposta final"
+
+#: includes/class-admin-page.php:769
+msgid "response returned by the site."
+msgstr "mais recente retornada pelo site."
+
+#: includes/class-admin-page.php:857
+msgid "Flags duplication or suspicious"
+msgstr "Sinaliza duplicação ou regravação"
+
+#: includes/class-admin-page.php:858
+msgid "rewrites from the server, CDN,"
+msgstr "suspeita pelo servidor, CDN"
+
+#: includes/class-admin-page.php:859
+msgid "or another security layer."
+msgstr "ou outra camada de segurança."
+
+#: includes/class-admin-page.php:999
+msgid "Missing"
+msgstr "Ausente"
+
+#: includes/class-admin-page.php:1007
+msgid "Received via Header Fortress"
+msgstr "Recebido via Header Fortress"
+
+#: includes/class-admin-page.php:1015
+msgid "Received via Cloudflare"
+msgstr "Recebido via Cloudflare"
+
+#: includes/class-admin-page.php:1023
+msgid "Received via external source"
+msgstr "Recebido via fonte externa"
+
+#: includes/class-admin-page.php:1031
+msgid "Present"
+msgstr "Presente"
+
+#. Author URI of the plugin
+#: header-fortress.php
+msgid "https://www.linkedin.com/in/rafy-co/"
+msgstr ""
+
+#: includes/class-admin-page.php:1343
+msgid "Example: /wp-admin/admin-ajax.php"
+msgstr ""
+
+#: includes/class-admin-page.php:1344
+#: includes/class-admin-page.php:1355
+#: includes/class-admin-page.php:1413
+msgid "Remove"
+msgstr ""
+
+#: includes/class-admin-page.php:1354
+msgid "Example: default-src 'self'"
+msgstr ""
+
+#: includes/class-admin-page.php:1412
+msgid "Example: camera=()"
+msgstr ""

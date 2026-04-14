@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-13T21:51:58+00:00\n"
+"POT-Creation-Date: 2026-04-14T00:57:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: header-fortress\n"
@@ -83,7 +83,6 @@ msgid "Plugin Behavior"
 msgstr ""
 
 #: includes/class-admin-page.php:310
-#: includes/class-admin-page.php:519
 msgid "Plugin"
 msgstr ""
 
@@ -384,486 +383,490 @@ msgstr ""
 msgid "Potential conflicts were detected between Header Fortress and another source of security headers, such as a plugin, the server, or a CDN."
 msgstr ""
 
-#: includes/class-admin-page.php:507
-msgid "Managed by plugin"
-msgstr ""
-
-#: includes/class-admin-page.php:507
-msgid "Not managed by plugin"
-msgstr ""
-
-#: includes/class-admin-page.php:509
-msgid "Present on live response"
-msgstr ""
-
-#: includes/class-admin-page.php:509
-msgid "Missing from live response"
-msgstr ""
-
-#: includes/class-admin-page.php:524
-msgid "Live"
-msgstr ""
-
-#: includes/class-admin-page.php:533
+#: includes/class-admin-page.php:521
 msgid "Target URL:"
 msgstr ""
 
-#: includes/class-admin-page.php:534
+#: includes/class-admin-page.php:522
 msgid "Last scan:"
 msgstr ""
 
-#: includes/class-admin-page.php:536
+#: includes/class-admin-page.php:524
 msgid "HTTP status:"
 msgstr ""
 
-#: includes/class-admin-page.php:540
+#: includes/class-admin-page.php:528
 msgid "Refresh scan"
 msgstr ""
 
-#: includes/class-admin-page.php:561
+#: includes/class-admin-page.php:549
 msgid "Reporting Controls"
 msgstr ""
 
-#: includes/class-admin-page.php:564
+#: includes/class-admin-page.php:552
 msgid "CSP reporting directives"
 msgstr ""
 
-#: includes/class-admin-page.php:564
+#: includes/class-admin-page.php:552
 msgid "Appends report-uri and optionally report-to directives to the CSP policy."
 msgstr ""
 
-#: includes/class-admin-page.php:565
+#: includes/class-admin-page.php:553
 msgid "Report-To"
 msgstr ""
 
-#: includes/class-admin-page.php:565
+#: includes/class-admin-page.php:553
 msgid "Sends a Report-To header pointing to the built-in reporting endpoint."
 msgstr ""
 
-#: includes/class-admin-page.php:566
+#: includes/class-admin-page.php:554
 msgid "Report-To group"
 msgstr ""
 
-#: includes/class-admin-page.php:566
+#: includes/class-admin-page.php:554
 msgid "Sets the reporting group name browsers should use when sending reports to the endpoint configured by this plugin."
 msgstr ""
 
-#: includes/class-admin-page.php:567
+#: includes/class-admin-page.php:555
 msgid "Report-To max-age"
 msgstr ""
 
-#: includes/class-admin-page.php:567
+#: includes/class-admin-page.php:555
 msgid "Defines how long browsers should cache this reporting group before requesting updated instructions."
 msgstr ""
 
-#: includes/class-admin-page.php:568
+#: includes/class-admin-page.php:556
 msgid "NEL"
 msgstr ""
 
-#: includes/class-admin-page.php:568
+#: includes/class-admin-page.php:556
 msgid "Sends the Network Error Logging header."
 msgstr ""
 
-#: includes/class-admin-page.php:569
+#: includes/class-admin-page.php:557
 msgid "NEL max-age"
 msgstr ""
 
-#: includes/class-admin-page.php:569
+#: includes/class-admin-page.php:557
 msgid "Defines how long browsers should keep sending network error reports under this NEL policy."
 msgstr ""
 
-#: includes/class-admin-page.php:570
+#: includes/class-admin-page.php:558
 msgid "NEL include_subdomains"
 msgstr ""
 
-#: includes/class-admin-page.php:570
+#: includes/class-admin-page.php:558
 msgid "Extends network error reporting to subdomains that share this policy."
 msgstr ""
 
-#: includes/class-admin-page.php:573
+#: includes/class-admin-page.php:561
 msgid "Reporting Endpoint"
 msgstr ""
 
-#: includes/class-admin-page.php:575
+#: includes/class-admin-page.php:563
 msgid "This endpoint stores recent, deduplicated CSP reports inside WordPress so you can review them below."
 msgstr ""
 
-#: includes/class-admin-page.php:576
+#: includes/class-admin-page.php:564
 msgid "Save reporting settings"
 msgstr ""
 
-#: includes/class-admin-page.php:579
+#: includes/class-admin-page.php:567
 msgid "Stored Reports"
 msgstr ""
 
-#: includes/class-admin-page.php:582
+#: includes/class-admin-page.php:570
 msgid "Clear stored reports"
 msgstr ""
 
-#: includes/class-admin-page.php:585
+#: includes/class-admin-page.php:573
 msgid "Reporting endpoint:"
 msgstr ""
 
-#: includes/class-admin-page.php:586
+#: includes/class-admin-page.php:574
 msgid "Only recent, deduplicated reports are stored to reduce noise and unnecessary writes."
 msgstr ""
 
-#: includes/class-admin-page.php:588
+#: includes/class-admin-page.php:576
 msgid "No CSP reports have been stored yet."
 msgstr ""
 
-#: includes/class-admin-page.php:593
+#: includes/class-admin-page.php:581
 msgid "Time"
 msgstr ""
 
-#: includes/class-admin-page.php:594
+#: includes/class-admin-page.php:582
 msgid "IP"
 msgstr ""
 
-#: includes/class-admin-page.php:595
+#: includes/class-admin-page.php:583
 msgid "Payload"
 msgstr ""
 
-#: includes/class-admin-page.php:624
+#: includes/class-admin-page.php:612
 msgid "1. Least restrictive"
 msgstr ""
 
-#: includes/class-admin-page.php:625
+#: includes/class-admin-page.php:613
 msgid "2. Low restriction"
 msgstr ""
 
-#: includes/class-admin-page.php:626
+#: includes/class-admin-page.php:614
 msgid "3. Compatibility oriented"
 msgstr ""
 
-#: includes/class-admin-page.php:627
+#: includes/class-admin-page.php:615
 msgid "4. Privacy oriented"
 msgstr ""
 
-#: includes/class-admin-page.php:628
+#: includes/class-admin-page.php:616
 msgid "5. Medium restriction"
 msgstr ""
 
-#: includes/class-admin-page.php:629
+#: includes/class-admin-page.php:617
 msgid "6. Most restrictive"
 msgstr ""
 
-#: includes/class-admin-page.php:633
-#: includes/class-admin-page.php:716
+#: includes/class-admin-page.php:621
+#: includes/class-admin-page.php:704
 msgid "Tools"
 msgstr ""
 
-#: includes/class-admin-page.php:634
+#: includes/class-admin-page.php:622
 msgid "Export settings, import a JSON configuration, or reset everything back to defaults."
 msgstr ""
 
-#: includes/class-admin-page.php:637
-#: includes/class-admin-page.php:642
+#: includes/class-admin-page.php:625
+#: includes/class-admin-page.php:630
 msgid "Security presets"
 msgstr ""
 
-#: includes/class-admin-page.php:638
+#: includes/class-admin-page.php:626
 msgid "Apply a curated preset as a starting point, then fine-tune the details in the tabs above."
 msgstr ""
 
-#: includes/class-admin-page.php:662
+#: includes/class-admin-page.php:650
 msgid "Apply preset"
 msgstr ""
 
-#: includes/class-admin-page.php:691
+#: includes/class-admin-page.php:679
 msgid "Export settings"
 msgstr ""
 
-#: includes/class-admin-page.php:692
+#: includes/class-admin-page.php:680
 msgid "Reset all Header Fortress settings to defaults?"
 msgstr ""
 
-#: includes/class-admin-page.php:692
+#: includes/class-admin-page.php:680
 msgid "Reset to defaults"
 msgstr ""
 
-#: includes/class-admin-page.php:698
+#: includes/class-admin-page.php:686
 msgid "Import settings JSON"
 msgstr ""
 
-#: includes/class-admin-page.php:700
+#: includes/class-admin-page.php:688
 msgid "Import settings"
 msgstr ""
 
-#: includes/class-admin-page.php:714
+#: includes/class-admin-page.php:702
 msgid "General"
 msgstr ""
 
-#: includes/class-admin-page.php:715
+#: includes/class-admin-page.php:703
 msgid "Advanced"
 msgstr ""
 
-#: includes/class-admin-page.php:717
+#: includes/class-admin-page.php:705
 msgid "Scanner"
 msgstr ""
 
-#: includes/class-admin-page.php:718
+#: includes/class-admin-page.php:706
 msgid "Reports"
 msgstr ""
 
-#: includes/class-admin-page.php:738
+#: includes/class-admin-page.php:726
 msgid "Security grade"
 msgstr ""
 
-#: includes/class-admin-page.php:744
+#: includes/class-admin-page.php:732
 msgid "Score"
 msgstr ""
 
-#: includes/class-admin-page.php:747
-msgid "Shows the current compliance level"
+#: includes/class-admin-page.php:735
+msgid "Measures the security headers"
 msgstr ""
 
-#: includes/class-admin-page.php:748
-msgid "between the live site response and"
+#: includes/class-admin-page.php:736
+msgid "currently delivered in the final"
 msgstr ""
 
-#: includes/class-admin-page.php:749
-msgid "the headers expected by the plugin."
+#: includes/class-admin-page.php:737
+msgid "live response seen by visitors."
 msgstr ""
 
-#: includes/class-admin-page.php:753
-msgid "Headers passing"
+#: includes/class-admin-page.php:741
+msgid "Headers present"
 msgstr ""
 
-#: includes/class-admin-page.php:756
-msgid "Counts how many expected headers"
+#: includes/class-admin-page.php:744
+msgid "Counts how many tracked headers"
 msgstr ""
 
-#: includes/class-admin-page.php:757
-msgid "were found with the correct value"
+#: includes/class-admin-page.php:745
+msgid "were found in the latest final"
 msgstr ""
 
-#: includes/class-admin-page.php:758
-msgid "in the latest real response."
+#: includes/class-admin-page.php:746
+msgid "response returned by the site."
 msgstr ""
 
-#: includes/class-admin-page.php:762
+#: includes/class-admin-page.php:750
 msgid "Conflicts"
 msgstr ""
 
-#: includes/class-admin-page.php:796
+#: includes/class-admin-page.php:784
 msgid "N/A"
 msgstr ""
 
-#: includes/class-admin-page.php:798
+#: includes/class-admin-page.php:786
 msgid "The grade could not be calculated"
 msgstr ""
 
-#: includes/class-admin-page.php:799
+#: includes/class-admin-page.php:787
 msgid "because the scanner could not reach the site."
 msgstr ""
 
-#: includes/class-admin-page.php:802
+#: includes/class-admin-page.php:790
 msgid "Unavailable"
 msgstr ""
 
-#: includes/class-admin-page.php:803
+#: includes/class-admin-page.php:791
 msgid "0/0"
 msgstr ""
 
-#: includes/class-admin-page.php:806
+#: includes/class-admin-page.php:794
 msgid "No conflict analysis is available"
 msgstr ""
 
-#: includes/class-admin-page.php:807
+#: includes/class-admin-page.php:795
 msgid "until the scanner can fetch a valid"
 msgstr ""
 
-#: includes/class-admin-page.php:808
+#: includes/class-admin-page.php:796
 msgid "response from the configured site URL."
 msgstr ""
 
 #. translators: %d: score percentage
-#: includes/class-admin-page.php:841
+#: includes/class-admin-page.php:829
 msgid "This grade summarizes the current"
 msgstr ""
 
 #. translators: %d: score percentage
-#: includes/class-admin-page.php:845
+#: includes/class-admin-page.php:833
 #, php-format
 msgid "header protection score: %d%%."
 msgstr ""
 
 #. translators: %d: score percentage
-#: includes/class-admin-page.php:852
+#: includes/class-admin-page.php:840
 #, php-format
 msgid "%d%%"
 msgstr ""
 
 #. translators: 1: matched headers count, 2: total headers count
-#: includes/class-admin-page.php:857
+#: includes/class-admin-page.php:845
 #, php-format
 msgid "%1$d/%2$d"
 msgstr ""
 
-#: includes/class-admin-page.php:863
-msgid "Flags possible interference from"
+#: includes/class-admin-page.php:851
+msgid "Flags duplication or suspicious"
 msgstr ""
 
-#: includes/class-admin-page.php:864
-msgid "the server, CDN, or other plugins"
+#: includes/class-admin-page.php:852
+msgid "rewrites from the server, CDN,"
+msgstr ""
+
+#: includes/class-admin-page.php:853
+msgid "or another security layer."
 msgstr ""
 
 #. translators: %s: scan timestamp
-#: includes/class-admin-page.php:867
+#: includes/class-admin-page.php:856
 #, php-format
 msgid "Last scan: %s"
 msgstr ""
 
-#: includes/class-admin-page.php:1134
+#: includes/class-admin-page.php:1021
+msgid "Missing"
+msgstr ""
+
+#: includes/class-admin-page.php:1029
+msgid "Received via Header Fortress"
+msgstr ""
+
+#: includes/class-admin-page.php:1037
+msgid "Received via Cloudflare"
+msgstr ""
+
+#: includes/class-admin-page.php:1045
+msgid "Received via external source"
+msgstr ""
+
+#: includes/class-admin-page.php:1052
+msgid "Present"
+msgstr ""
+
+#: includes/class-admin-page.php:1249
 msgid "You are not allowed to perform this action."
 msgstr ""
 
-#: includes/class-admin-page.php:1165
+#: includes/class-admin-page.php:1280
 msgid "Ativado"
 msgstr ""
 
-#: includes/class-admin-page.php:1165
+#: includes/class-admin-page.php:1280
 msgid "Desativado"
 msgstr ""
 
-#: includes/class-admin-page.php:1209
+#: includes/class-admin-page.php:1324
 msgid "Cache"
 msgstr ""
 
-#: includes/class-admin-page.php:1210
+#: includes/class-admin-page.php:1325
 msgid "Cookies"
 msgstr ""
 
-#: includes/class-admin-page.php:1211
+#: includes/class-admin-page.php:1326
 msgid "Storage"
 msgstr ""
 
-#: includes/class-admin-page.php:1212
+#: includes/class-admin-page.php:1327
 msgid "Execution contexts"
 msgstr ""
 
-#: includes/class-admin-page.php:1306
+#: includes/class-admin-page.php:1421
 msgid "Common directives"
 msgstr ""
 
-#: includes/class-admin-page.php:1342
+#: includes/class-admin-page.php:1457
 msgid "Add path"
 msgstr ""
 
-#: includes/class-admin-page.php:1343
+#: includes/class-admin-page.php:1458
 msgid "Example: /wp-admin/admin-ajax.php"
 msgstr ""
 
-#: includes/class-admin-page.php:1344
-#: includes/class-admin-page.php:1355
-#: includes/class-admin-page.php:1413
+#: includes/class-admin-page.php:1459
+#: includes/class-admin-page.php:1470
+#: includes/class-admin-page.php:1528
 msgid "Remove"
 msgstr ""
 
-#: includes/class-admin-page.php:1353
+#: includes/class-admin-page.php:1468
 msgid "Add directive"
 msgstr ""
 
-#: includes/class-admin-page.php:1354
+#: includes/class-admin-page.php:1469
 msgid "Example: default-src 'self'"
 msgstr ""
 
-#: includes/class-admin-page.php:1356
-#: includes/class-admin-page.php:1358
+#: includes/class-admin-page.php:1471
+#: includes/class-admin-page.php:1473
 msgid "Directive"
 msgstr ""
 
-#: includes/class-admin-page.php:1357
+#: includes/class-admin-page.php:1472
 msgid "Value, for example 'self' https: or 'nonce-{nonce}'"
 msgstr ""
 
-#: includes/class-admin-page.php:1359
+#: includes/class-admin-page.php:1474
 msgid "Value"
 msgstr ""
 
-#: includes/class-admin-page.php:1362
+#: includes/class-admin-page.php:1477
 msgid "Default source"
 msgstr ""
 
-#: includes/class-admin-page.php:1367
+#: includes/class-admin-page.php:1482
 msgid "Scripts with nonce"
 msgstr ""
 
-#: includes/class-admin-page.php:1372
+#: includes/class-admin-page.php:1487
 msgid "Styles and Google Fonts"
 msgstr ""
 
-#: includes/class-admin-page.php:1377
+#: includes/class-admin-page.php:1492
 msgid "Font files"
 msgstr ""
 
-#: includes/class-admin-page.php:1382
+#: includes/class-admin-page.php:1497
 msgid "Images and data URLs"
 msgstr ""
 
-#: includes/class-admin-page.php:1387
+#: includes/class-admin-page.php:1502
 msgid "AJAX and APIs"
 msgstr ""
 
-#: includes/class-admin-page.php:1392
+#: includes/class-admin-page.php:1507
 msgid "Block object embeds"
 msgstr ""
 
-#: includes/class-admin-page.php:1397
+#: includes/class-admin-page.php:1512
 msgid "Prevent framing"
 msgstr ""
 
-#: includes/class-admin-page.php:1402
+#: includes/class-admin-page.php:1517
 msgid "Upgrade insecure requests"
 msgstr ""
 
-#: includes/class-admin-page.php:1411
+#: includes/class-admin-page.php:1526
 msgid "Add rule"
 msgstr ""
 
-#: includes/class-admin-page.php:1412
+#: includes/class-admin-page.php:1527
 msgid "Example: camera=()"
 msgstr ""
 
-#: includes/class-admin-page.php:1414
-#: includes/class-admin-page.php:1416
+#: includes/class-admin-page.php:1529
+#: includes/class-admin-page.php:1531
 msgid "Feature"
 msgstr ""
 
-#: includes/class-admin-page.php:1415
+#: includes/class-admin-page.php:1530
 msgid "Allowed origins, for example () or (self \"https://example.com\")"
 msgstr ""
 
-#: includes/class-admin-page.php:1417
+#: includes/class-admin-page.php:1532
 msgid "Allowed origins"
 msgstr ""
 
-#: includes/class-admin-page.php:1420
+#: includes/class-admin-page.php:1535
 msgid "Block camera"
 msgstr ""
 
-#: includes/class-admin-page.php:1425
+#: includes/class-admin-page.php:1540
 msgid "Block microphone"
 msgstr ""
 
-#: includes/class-admin-page.php:1430
+#: includes/class-admin-page.php:1545
 msgid "Block geolocation"
 msgstr ""
 
-#: includes/class-admin-page.php:1435
+#: includes/class-admin-page.php:1550
 msgid "Block payment"
 msgstr ""
 
-#: includes/class-admin-page.php:1440
+#: includes/class-admin-page.php:1555
 msgid "Block USB"
 msgstr ""
 
-#: includes/class-admin-page.php:1445
+#: includes/class-admin-page.php:1560
 msgid "Block fullscreen"
 msgstr ""
 
-#: includes/class-admin-page.php:1450
+#: includes/class-admin-page.php:1565
 msgid "Allow fullscreen on same origin"
 msgstr ""
 
