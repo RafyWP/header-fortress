@@ -3,7 +3,7 @@
  * Plugin Name:       Header Fortress
  * Plugin URI:        https://spotren.com/gutenboy-files/
  * Description:       Manages security headers, dynamic nonce-based CSP, and WordPress admin settings.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Rafa Santos
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HEADER_FORTRESS_VERSION', '2.0.0' );
+define( 'HEADER_FORTRESS_VERSION', '2.1.0' );
 define( 'HEADER_FORTRESS_PLUGIN_FILE', __FILE__ );
 define( 'HEADER_FORTRESS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HEADER_FORTRESS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

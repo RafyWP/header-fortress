@@ -5,7 +5,7 @@ Tags: security headers, csp, hsts, permissions policy, hardening
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,13 @@ No. Security headers are only one part of site hardening. You should still keep 
 
 == Changelog ==
 
+= 2.1.0 =
+
+* Redesigned the scanner score to reflect the final live response delivered to visitors
+* Replaced separate Plugin and Live scanner states with a single visible status per header
+* Added best-effort source attribution such as Header Fortress, Cloudflare, and external source
+* Updated scanner summary cards and translations for the live-response model
+
 = 2.0.0 =
 
 * Rebuilt the plugin structure with a dedicated admin architecture
@@ -94,6 +101,10 @@ No. Security headers are only one part of site hardening. You should still keep 
 * Added translations and WordPress readme structure
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+
+This release updates the scanner to score the final live response and adds source attribution for headers delivered by the plugin, Cloudflare, or another external layer.
 
 = 2.0.0 =
 
