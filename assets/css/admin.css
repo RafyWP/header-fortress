@@ -277,11 +277,9 @@
 	font-size: 13px;
 }
 
-.hf-scan-list__statuses {
-	display: inline-flex;
-	flex-wrap: wrap;
+.hf-scan-list__status {
+	display: flex;
 	justify-content: flex-end;
-	gap: 8px;
 }
 
 .hf-scan-chip {
@@ -303,6 +301,25 @@
 
 .hf-scan-status--error {
 	color: #d63638;
+}
+
+.hf-scan-chip--plugin {
+	border-color: #46b450;
+	background: #f0fff4;
+	color: #185c2a;
+}
+
+.hf-scan-chip--cloudflare {
+	border-color: #f59e0b;
+	background: #fff8eb;
+	color: #8a4b00;
+}
+
+.hf-scan-chip--external,
+.hf-scan-chip--present {
+	border-color: #72aee6;
+	background: #f0f6fc;
+	color: #0a4b78;
 }
 
 .hf-list-editor {
@@ -444,7 +461,7 @@
 		flex-direction: column;
 	}
 
-	.hf-scan-list__statuses {
+	.hf-scan-list__status {
 		justify-content: flex-start;
 	}
 

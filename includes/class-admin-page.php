@@ -503,27 +503,15 @@ class Admin_Page {
 				<?php endif; ?>
 				<ul class="hf-scan-list">
 					<?php foreach ( $scan_controls as $control ) : ?>
-						<?php
-						$plugin_status_label = $control['matches'] ? __( 'Managed by plugin', 'header-fortress' ) : __( 'Not managed by plugin', 'header-fortress' );
-						$plugin_icon_class   = $control['matches'] ? 'dashicons-yes-alt hf-scan-status--ok' : 'dashicons-dismiss hf-scan-status--error';
-						$live_status_label   = $control['present'] ? __( 'Present on live response', 'header-fortress' ) : __( 'Missing from live response', 'header-fortress' );
-						$live_icon_class     = $control['present'] ? 'dashicons-yes-alt hf-scan-status--ok' : 'dashicons-dismiss hf-scan-status--error';
-						?>
 						<li class="hf-scan-list__item">
 							<div class="hf-scan-list__main">
 								<code class="hf-scan-list__label"><?php echo esc_html( $control['label'] ); ?></code>
 							</div>
-							<div class="hf-scan-list__statuses">
-								<span class="hf-scan-chip">
-									<span class="dashicons <?php echo esc_attr( $plugin_icon_class ); ?>" aria-hidden="true"></span>
-									<span><?php esc_html_e( 'Plugin', 'header-fortress' ); ?></span>
+							<div class="hf-scan-list__status">
+								<span class="hf-scan-chip hf-scan-chip--<?php echo esc_attr( $control['status_class'] ); ?>">
+									<span class="dashicons <?php echo esc_attr( $control['icon_class'] ); ?>" aria-hidden="true"></span>
+									<span><?php echo esc_html( $control['status_label'] ); ?></span>
 								</span>
-								<span class="screen-reader-text"><?php echo esc_html( $plugin_status_label ); ?></span>
-								<span class="hf-scan-chip">
-									<span class="dashicons <?php echo esc_attr( $live_icon_class ); ?>" aria-hidden="true"></span>
-									<span><?php esc_html_e( 'Live', 'header-fortress' ); ?></span>
-								</span>
-								<span class="screen-reader-text"><?php echo esc_html( $live_status_label ); ?></span>
 							</div>
 						</li>
 					<?php endforeach; ?>
@@ -744,18 +732,18 @@ class Admin_Page {
 				'label'      => __( 'Score', 'header-fortress' ),
 				'value'      => $score_summary['score_label'],
 				'meta_lines' => array(
-					__( 'Shows the current compliance level', 'header-fortress' ),
-					__( 'between the live site response and', 'header-fortress' ),
-					__( 'the headers expected by the plugin.', 'header-fortress' ),
+					__( 'Measures the security headers', 'header-fortress' ),
+					__( 'currently delivered in the final', 'header-fortress' ),
+					__( 'live response seen by visitors.', 'header-fortress' ),
 				),
 			),
 			array(
-				'label'      => __( 'Headers passing', 'header-fortress' ),
+				'label'      => __( 'Headers present', 'header-fortress' ),
 				'value'      => $score_summary['headers_label'],
 				'meta_lines' => array(
-					__( 'Counts how many expected headers', 'header-fortress' ),
-					__( 'were found with the correct value', 'header-fortress' ),
-					__( 'in the latest real response.', 'header-fortress' ),
+					__( 'Counts how many tracked headers', 'header-fortress' ),
+					__( 'were found in the latest final', 'header-fortress' ),
+					__( 'response returned by the site.', 'header-fortress' ),
 				),
 			),
 			array(
@@ -812,22 +800,22 @@ class Admin_Page {
 
 		$score_inventory  = $this->get_score_inventory();
 		$total_checks     = count( $score_inventory );
-		$matched_checks   = 0;
+		$present_checks   = 0;
 		$conflict_count   = count( $scan['conflicts'] );
 		$base_score       = 0;
 		$conflict_penalty = min( 30, $conflict_count * 5 );
 		$score_controls   = $this->get_scan_control_results( $scan, $score_inventory );
 
 		foreach ( $score_controls as $control ) {
-			if ( empty( $control['matches'] ) ) {
+			if ( empty( $control['present'] ) ) {
 				continue;
 			}
 
-			++$matched_checks;
+			++$present_checks;
 		}
 
 		if ( $total_checks > 0 ) {
-			$base_score = (int) round( ( $matched_checks / $total_checks ) * 100 );
+			$base_score = (int) round( ( $present_checks / $total_checks ) * 100 );
 		}
 
 		$score      = max( 0, $base_score - $conflict_penalty );
@@ -855,13 +843,14 @@ class Admin_Page {
 			'headers_label'       => sprintf(
 				/* translators: 1: matched headers count, 2: total headers count */
 				__( '%1$d/%2$d', 'header-fortress' ),
-				$matched_checks,
+				$present_checks,
 				$total_checks
 			),
 			'conflicts_label'     => (string) $conflict_count,
 			'conflict_meta_lines' => array(
-				__( 'Flags possible interference from', 'header-fortress' ),
-				__( 'the server, CDN, or other plugins', 'header-fortress' ),
+				__( 'Flags duplication or suspicious', 'header-fortress' ),
+				__( 'rewrites from the server, CDN,', 'header-fortress' ),
+				__( 'or another security layer.', 'header-fortress' ),
 				sprintf(
 					/* translators: %s: scan timestamp */
 					__( 'Last scan: %s', 'header-fortress' ),
@@ -964,29 +953,155 @@ class Admin_Page {
 		}
 
 		foreach ( $inventory as $control ) {
-			$matches = false;
-			$present = false;
+			$matches_plugin     = false;
+			$has_mismatch       = false;
+			$present            = false;
+			$present_header     = '';
+			$present_header_key = '';
 
 			foreach ( $control['headers'] as $header_name ) {
 				$header_key = strtolower( $header_name );
 
 				if ( ! empty( $checks_by_header[ $header_key ]['matches'] ) ) {
-					$matches = true;
+					$matches_plugin = true;
+				}
+
+				if ( ! empty( $checks_by_header[ $header_key ]['present'] ) && empty( $checks_by_header[ $header_key ]['matches'] ) ) {
+					$has_mismatch = true;
 				}
 
 				if ( ! empty( $checks_by_header[ $header_key ]['present'] ) || isset( $headers_by_key[ $header_key ] ) ) {
 					$present = true;
+
+					if ( '' === $present_header_key && isset( $headers_by_key[ $header_key ] ) ) {
+						$present_header_key = $header_key;
+						$present_header     = (string) $headers_by_key[ $header_key ];
+					}
 				}
 			}
 
+			$status = $this->build_scan_status_result(
+				$control,
+				$scan,
+				$present,
+				$matches_plugin,
+				$has_mismatch,
+				$present_header_key,
+				$present_header
+			);
+
 			$results[] = array(
-				'label'   => $control['label'],
-				'matches' => $matches,
-				'present' => $present,
+				'label'          => $control['label'],
+				'present'        => $present,
+				'matches_plugin' => $matches_plugin,
+				'status_label'   => $status['label'],
+				'status_class'   => $status['class'],
+				'icon_class'     => $status['icon_class'],
 			);
 		}
 
 		return $results;
+	}
+
+	/**
+	 * Builds the visible scanner status for a single header control.
+	 *
+	 * @param array<string, mixed> $control            Scanner control inventory item.
+	 * @param array<string, mixed> $scan               Raw scan payload.
+	 * @param bool                 $present            Whether the header is present in the live response.
+	 * @param bool                 $matches_plugin     Whether the live value matches Header Fortress.
+	 * @param bool                 $has_mismatch       Whether Header Fortress expected a different value.
+	 * @param string               $present_header_key Lowercase header key found in the live response.
+	 * @param string               $present_header     Raw live header value.
+	 * @return array<string, string>
+	 */
+	private function build_scan_status_result( array $control, array $scan, $present, $matches_plugin, $has_mismatch, $present_header_key, $present_header ) {
+		if ( ! $present ) {
+			return array(
+				'label'      => __( 'Missing', 'header-fortress' ),
+				'class'      => 'error',
+				'icon_class' => 'dashicons-dismiss hf-scan-status--error',
+			);
+		}
+
+		if ( $matches_plugin ) {
+			return array(
+				'label'      => __( 'Received via Header Fortress', 'header-fortress' ),
+				'class'      => 'plugin',
+				'icon_class' => 'dashicons-yes-alt hf-scan-status--ok',
+			);
+		}
+
+		if ( $this->is_cloudflare_attributed_header( $control, $scan, $present_header_key, $present_header ) ) {
+			return array(
+				'label'      => __( 'Received via Cloudflare', 'header-fortress' ),
+				'class'      => 'cloudflare',
+				'icon_class' => 'dashicons-cloud hf-scan-status--ok',
+			);
+		}
+
+		if ( $has_mismatch ) {
+			return array(
+				'label'      => __( 'Received via external source', 'header-fortress' ),
+				'class'      => 'external',
+				'icon_class' => 'dashicons-admin-site-alt3 hf-scan-status--ok',
+			);
+		}
+
+		return array(
+			'label'      => __( 'Present', 'header-fortress' ),
+			'class'      => 'present',
+			'icon_class' => 'dashicons-yes-alt hf-scan-status--ok',
+		);
+	}
+
+	/**
+	 * Determines whether a live header most likely comes from Cloudflare.
+	 *
+	 * Attribution is intentionally conservative. It only identifies Cloudflare
+	 * when the response clearly carries Cloudflare markers and the header itself
+	 * also looks like a Cloudflare-managed reporting header.
+	 *
+	 * @param array<string, mixed> $control            Scanner control inventory item.
+	 * @param array<string, mixed> $scan               Raw scan payload.
+	 * @param string               $present_header_key Lowercase header key found in the live response.
+	 * @param string               $present_header     Raw live header value.
+	 * @return bool
+	 */
+	private function is_cloudflare_attributed_header( array $control, array $scan, $present_header_key, $present_header ) {
+		if ( ! $this->response_uses_cloudflare( $scan ) ) {
+			return false;
+		}
+
+		if ( ! in_array( $control['label'], array( 'Report-To', 'NEL' ), true ) ) {
+			return false;
+		}
+
+		if ( ! in_array( $present_header_key, array( 'report-to', 'nel' ), true ) ) {
+			return false;
+		}
+
+		return false !== stripos( $present_header, 'cf-nel' );
+	}
+
+	/**
+	 * Determines whether the live response clearly passed through Cloudflare.
+	 *
+	 * @param array<string, mixed> $scan Raw scan payload.
+	 * @return bool
+	 */
+	private function response_uses_cloudflare( array $scan ) {
+		if ( empty( $scan['headers'] ) || ! is_array( $scan['headers'] ) ) {
+			return false;
+		}
+
+		$headers = array_change_key_case( $scan['headers'], CASE_LOWER );
+
+		if ( ! empty( $headers['server'] ) && false !== stripos( (string) $headers['server'], 'cloudflare' ) ) {
+			return true;
+		}
+
+		return isset( $headers['cf-ray'] ) || isset( $headers['cf-cache-status'] );
 	}
 
 	/**
